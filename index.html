@@ -98,6 +98,15 @@
             0% { transform: scale(0) rotate(0deg); opacity: 1; }
             100% { transform: scale(1.8) rotate(180deg); opacity: 0; }
         }
+
+        /* Animación de entrada para paneles */
+        @keyframes scaleIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-panel {
+            animation: scaleIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
     </style>
 </head>
 <body class="relative flex flex-col items-center justify-between">
@@ -122,10 +131,10 @@
 
     <!-- ZONA SUPERIOR-CENTRAL INTERACTIVA: Logotipo apaisado de Disney Junior sin fondo blanco -->
     <main class="relative z-20 flex flex-col items-center justify-center px-4 w-full max-w-lg mt-6 mb-auto">
-        <a id="disney-portal" 
-           href="https://www.youtube.com/@DisneyJuniorES/videos" 
-           class="magic-btn float-gentle group relative flex items-center justify-center w-full focus:outline-none cursor-pointer"
-           aria-label="Abrir vídeos de Disney Junior en YouTube">
+        <button id="disney-portal" 
+           type="button"
+           class="magic-btn float-gentle group relative flex items-center justify-center w-full focus:outline-none cursor-pointer bg-transparent border-0 p-0"
+           aria-label="Abrir opciones de Disney Junior">
             
             <!-- Imagen del logo procesada para quitarle el fondo blanco -->
             <img id="dj-logo-img"
@@ -133,17 +142,115 @@
                  crossorigin="anonymous"
                  alt="Disney Junior"
                  class="w-[98%] max-w-[430px] h-auto object-contain logo-transparent-shadow" />
-        </a>
+        </button>
     </main>
 
     <!-- Indicador inferior limpio sobre el fondo -->
     <footer class="relative z-20 pb-5 px-4">
         <div class="bg-black/35 backdrop-blur-md px-5 py-1.5 rounded-full border border-white/25">
             <p class="text-white font-bold text-sm sm:text-base tracking-wide drop-shadow">
-                Toca Disney Junior para ver vídeos
+                Toca Disney Junior para empezar
             </p>
         </div>
     </footer>
+
+    <!-- MENÚ DE 2 OPCIONES AL PULSAR DISNEY JUNIOR -->
+    <div id="choice-modal" class="fixed inset-0 bg-black/75 backdrop-blur-md z-40 hidden items-center justify-center p-4">
+        <div class="animate-panel bg-gradient-to-b from-[#35AEE2] to-[#1E82B5] rounded-3xl max-w-md w-full p-4 sm:p-5 shadow-2xl border-4 border-white text-center relative">
+            <button id="close-choice" aria-label="Cerrar menú" class="absolute -top-3 -right-3 bg-[#E32619] hover:bg-red-700 text-white w-10 h-10 rounded-full font-black text-xl shadow-lg border-2 border-white flex items-center justify-center z-10">
+                ✕
+            </button>
+
+            <h2 class="text-2xl sm:text-3xl font-black text-white drop-shadow mb-0.5">¿Qué quieres ver hoy?</h2>
+            <p class="text-blue-100 text-xs sm:text-sm mb-4">Elige una aventura mágica</p>
+
+            <div class="space-y-3.5">
+                <!-- Opción 1: Jake el Pirata con su portada visual -->
+                <button id="btn-opt-jake" class="w-full bg-[#FFDD00] hover:brightness-105 active:scale-95 transition rounded-2xl border-4 border-white shadow-xl overflow-hidden flex flex-col text-left">
+                    <div class="relative w-full h-32 sm:h-36 bg-sky-900 overflow-hidden">
+                        <img src="https://i.ytimg.com/vi/UXBCipppkEE/hqdefault.jpg"
+                             alt="Portada Jake y los Piratas de Nunca Jamás"
+                             class="w-full h-full object-cover object-center" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+                        <span class="absolute top-2.5 right-2.5 bg-[#E32619] text-white font-black text-xs px-3 py-1 rounded-full border-2 border-white shadow">
+                            5 capítulos
+                        </span>
+                        <div class="absolute bottom-2 left-3 right-3 flex items-center justify-between">
+                            <span class="text-xl sm:text-2xl font-black text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] leading-tight">
+                                🏴‍☠️ Jake el Pirata
+                            </span>
+                            <span class="bg-[#FFDD00] text-[#1D1D1B] font-black text-xs px-2.5 py-1 rounded-full shadow">
+                                Entrar →
+                            </span>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Opción 2: Canal de YouTube Disney Junior con portada visual -->
+                <a id="btn-opt-youtube" href="https://www.youtube.com/@DisneyJuniorES/videos" class="w-full bg-[#76C63E] hover:brightness-105 active:scale-95 transition rounded-2xl border-4 border-white shadow-xl overflow-hidden flex flex-col text-left">
+                    <div class="relative w-full h-32 sm:h-36 bg-indigo-950 overflow-hidden">
+                        <img src="https://raw.githubusercontent.com/AVS-PROJECTS33/Disney-Junior-jsan/main/379569074871421285.jpg"
+                             alt="Portada Canal Disney Junior"
+                             class="w-full h-full object-cover object-bottom" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+                        <span class="absolute top-2.5 right-2.5 bg-[#FF0000] text-white font-black text-xs px-3 py-1 rounded-full border-2 border-white shadow flex items-center gap-1">
+                            ▶ YouTube
+                        </span>
+                        <div class="absolute bottom-2 left-3 right-3 flex items-center justify-between">
+                            <span class="text-xl sm:text-2xl font-black text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] leading-tight">
+                                📺 Canal Disney Junior
+                            </span>
+                            <span class="bg-[#76C63E] text-white font-black text-xs px-2.5 py-1 rounded-full border border-white/70 shadow">
+                                Ver todos →
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALERÍA DE LOS 5 CAPÍTULOS DE JAKE EL PIRATA -->
+    <div id="jake-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-40 hidden flex-col">
+        <div class="w-full max-w-lg mx-auto flex flex-col h-full p-4">
+            <!-- Cabecera de Jake el Pirata -->
+            <div class="flex items-center justify-between bg-[#E32619] text-white px-4 py-3 rounded-2xl border-2 border-white shadow-lg mb-3 shrink-0">
+                <button id="back-to-choice" class="bg-white/20 hover:bg-white/30 active:scale-95 px-3 py-1.5 rounded-xl font-bold text-sm flex items-center space-x-1">
+                    <span>← Volver</span>
+                </button>
+                <h2 class="text-lg sm:text-xl font-black tracking-wide truncate px-2">🏴‍☠️ Jake el Pirata</h2>
+                <button id="close-jake" class="bg-white/20 hover:bg-white/30 w-8 h-8 rounded-full font-black flex items-center justify-center">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Lista desplazable con portada y título de cada capítulo -->
+            <div id="episodes-list" class="flex-1 overflow-y-auto space-y-3 pb-6 pr-1">
+                <!-- Se rellena automáticamente con las portadas y títulos reales -->
+            </div>
+        </div>
+    </div>
+
+    <!-- REPRODUCTOR A PANTALLA COMPLETA -->
+    <div id="player-overlay" class="fixed inset-0 bg-black z-50 hidden flex-col">
+        <div class="flex items-center justify-between px-4 py-2.5 bg-black/90 text-white shrink-0 border-b border-white/15">
+            <button id="close-player" class="bg-[#E32619] active:scale-95 text-white font-black px-4 py-2 rounded-xl text-sm sm:text-base flex items-center space-x-2 shadow">
+                <span>← Salir del vídeo</span>
+            </button>
+            <button id="fullscreen-btn" class="bg-white/15 active:scale-95 text-white font-bold px-3 py-2 rounded-xl text-xs sm:text-sm">
+                ⛶ Pantalla completa
+            </button>
+        </div>
+        <div class="flex-1 w-full h-full relative bg-black">
+            <iframe id="yt-iframe"
+                    class="w-full h-full border-0"
+                    src=""
+                    title="Reproductor Disney Junior"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    allowfullscreen>
+            </iframe>
+        </div>
+    </div>
 
     <!-- Modal de instrucciones para añadir a la pantalla de inicio en iPhone / iPad -->
     <div id="ios-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
@@ -420,10 +527,111 @@
             generateAppleTouchIcon();
 
             const portalBtn = document.getElementById('disney-portal');
+            const choiceModal = document.getElementById('choice-modal');
+            const closeChoice = document.getElementById('close-choice');
+            const btnOptJake = document.getElementById('btn-opt-jake');
+            const btnOptYoutube = document.getElementById('btn-opt-youtube');
+
+            const jakeModal = document.getElementById('jake-modal');
+            const backToChoice = document.getElementById('back-to-choice');
+            const closeJake = document.getElementById('close-jake');
+            const episodesList = document.getElementById('episodes-list');
+
+            const playerOverlay = document.getElementById('player-overlay');
+            const ytIframe = document.getElementById('yt-iframe');
+            const closePlayer = document.getElementById('close-player');
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+
             const helpBtn = document.getElementById('help-btn');
             const modal = document.getElementById('ios-modal');
             const closeModal = document.getElementById('close-modal');
 
+            // Los 5 capítulos de Jake el Pirata
+            const jakeEpisodes = [
+                { id: 'UXBCipppkEE', fallbackTitle: 'Jake y los Piratas - Capítulo 1' },
+                { id: 'CbIKkUSGZjQ', fallbackTitle: 'Jake y los Piratas - Capítulo 2' },
+                { id: 'YRPUa8lbm60', fallbackTitle: 'Jake y los Piratas - Capítulo 3' },
+                { id: 'feyLr4HjTR0', fallbackTitle: 'Jake y los Piratas - Capítulo 4' },
+                { id: 'ybwP994o-Uc', fallbackTitle: 'Jake y los Piratas - Capítulo 5' }
+            ];
+
+            // Cargar portadas y títulos oficiales automáticamente desde YouTube
+            async function renderJakeEpisodes() {
+                episodesList.innerHTML = '';
+                for (let i = 0; i < jakeEpisodes.length; i++) {
+                    const ep = jakeEpisodes[i];
+                    const thumbUrl = `https://i.ytimg.com/vi/${ep.id}/hqdefault.jpg`;
+
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'w-full bg-white rounded-2xl overflow-hidden shadow-xl border-4 border-[#FFDD00] active:scale-95 transition flex flex-col text-left';
+                    card.innerHTML = `
+                        <div class="relative w-full aspect-video bg-gray-900 overflow-hidden">
+                            <img src="${thumbUrl}" alt="Portada capítulo ${i + 1}" class="w-full h-full object-cover" />
+                            <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                                <div class="bg-[#E32619] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg border-2 border-white">
+                                    <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </div>
+                            <span class="absolute top-2 left-2 bg-[#FFDD00] text-[#1D1D1B] font-black text-xs px-2.5 py-1 rounded-full shadow">
+                                Capítulo ${i + 1}
+                            </span>
+                        </div>
+                        <div class="p-3.5 bg-white">
+                            <h3 id="ep-title-${ep.id}" class="font-black text-gray-900 text-base sm:text-lg leading-snug line-clamp-2">
+                                ${ep.fallbackTitle}
+                            </h3>
+                        </div>
+                    `;
+
+                    card.addEventListener('click', () => openFullscreenVideo(ep.id));
+                    episodesList.appendChild(card);
+
+                    // Obtener título real del vídeo mediante noembed (oEmbed público)
+                    fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${ep.id}`)
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data && data.title) {
+                                const titleEl = document.getElementById(`ep-title-${ep.id}`);
+                                if (titleEl) titleEl.textContent = data.title;
+                            }
+                        })
+                        .catch(() => {});
+                }
+            }
+
+            // Abrir vídeo directamente en pantalla completa
+            function openFullscreenVideo(videoId) {
+                playMagicChime();
+                ytIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=0&fs=1&rel=0`;
+                playerOverlay.classList.remove('hidden');
+                playerOverlay.classList.add('flex');
+
+                // Solicitar API de pantalla completa nativa si el navegador/dispositivo lo permite
+                try {
+                    if (playerOverlay.requestFullscreen) {
+                        playerOverlay.requestFullscreen().catch(() => {});
+                    } else if (playerOverlay.webkitRequestFullscreen) {
+                        playerOverlay.webkitRequestFullscreen();
+                    }
+                } catch (e) {}
+            }
+
+            // Cerrar reproductor y detener vídeo
+            function closeFullscreenVideo() {
+                ytIframe.src = '';
+                playerOverlay.classList.add('hidden');
+                playerOverlay.classList.remove('flex');
+                try {
+                    if (document.fullscreenElement) {
+                        document.exitFullscreen().catch(() => {});
+                    }
+                } catch (e) {}
+            }
+
+            renderJakeEpisodes();
+
+            // Al tocar el logo de Disney Junior -> abrir menú de 2 opciones
             portalBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 playMagicChime();
@@ -433,9 +641,57 @@
                 const centerY = e.clientY || (rect.top + rect.height / 2);
                 spawnSparkles(centerX, centerY);
 
+                choiceModal.classList.remove('hidden');
+                choiceModal.classList.add('flex');
+            });
+
+            closeChoice.addEventListener('click', () => {
+                choiceModal.classList.add('hidden');
+                choiceModal.classList.remove('flex');
+            });
+
+            // Opción 1: Abrir lista de capítulos de Jake
+            btnOptJake.addEventListener('click', () => {
+                playMagicChime();
+                choiceModal.classList.add('hidden');
+                choiceModal.classList.remove('flex');
+                jakeModal.classList.remove('hidden');
+                jakeModal.classList.add('flex');
+            });
+
+            // Opción 2: Ir al canal de YouTube con sonido mágico
+            btnOptYoutube.addEventListener('click', (e) => {
+                e.preventDefault();
+                playMagicChime();
                 setTimeout(() => {
                     window.location.href = 'https://www.youtube.com/@DisneyJuniorES/videos';
-                }, 280);
+                }, 220);
+            });
+
+            backToChoice.addEventListener('click', () => {
+                jakeModal.classList.add('hidden');
+                jakeModal.classList.remove('flex');
+                choiceModal.classList.remove('hidden');
+                choiceModal.classList.add('flex');
+            });
+
+            closeJake.addEventListener('click', () => {
+                jakeModal.classList.add('hidden');
+                jakeModal.classList.remove('flex');
+            });
+
+            closePlayer.addEventListener('click', closeFullscreenVideo);
+
+            fullscreenBtn.addEventListener('click', () => {
+                try {
+                    if (ytIframe.requestFullscreen) {
+                        ytIframe.requestFullscreen().catch(() => {});
+                    } else if (ytIframe.webkitRequestFullscreen) {
+                        ytIframe.webkitRequestFullscreen();
+                    } else if (playerOverlay.requestFullscreen) {
+                        playerOverlay.requestFullscreen().catch(() => {});
+                    }
+                } catch (e) {}
             });
 
             helpBtn.addEventListener('click', () => {
