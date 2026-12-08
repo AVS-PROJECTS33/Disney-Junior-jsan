@@ -62,12 +62,12 @@
 
         /* Animación de flotación suave para el logotipo */
         .float-gentle {
-            animation: floatBounce 3.5s ease-in-out infinite;
+            animation: floatBounce 3s ease-in-out infinite;
         }
 
         @keyframes floatBounce {
             0%, 100% { transform: translateY(0px) scale(1); }
-            50% { transform: translateY(-8px) scale(1.02); }
+            50% { transform: translateY(-14px) scale(1.05); }
         }
 
         /* Efecto al pulsar el logotipo */
@@ -80,7 +80,7 @@
 
         /* Sombra y contorno suave para que el logo sin fondo destaque sobre los personajes */
         .logo-transparent-shadow {
-            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.85));
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.85));
         }
 
         /* Estrellitas brillantes al tocar */
@@ -118,7 +118,7 @@
     </header>
 
     <!-- ZONA SUPERIOR-CENTRAL INTERACTIVA: Logotipo apaisado de Disney Junior sin fondo blanco -->
-    <main class="relative z-20 flex flex-col items-center justify-start px-4 w-full max-w-md -mt-2 mb-auto">
+    <main class="relative z-20 flex flex-col items-center justify-center px-4 w-full max-w-lg mt-6 mb-auto">
         <a id="disney-portal" 
            href="https://www.youtube.com/@DisneyJuniorES/videos" 
            class="magic-btn float-gentle group relative flex items-center justify-center w-full focus:outline-none cursor-pointer"
@@ -129,7 +129,7 @@
                  src="https://raw.githubusercontent.com/AVS-PROJECTS33/Disney-Junior-jsan/main/Disney%20Junior%20Logo.jpg"
                  crossorigin="anonymous"
                  alt="Disney Junior"
-                 class="w-[92%] max-w-[360px] h-auto object-contain logo-transparent-shadow" />
+                 class="w-[98%] max-w-[430px] h-auto object-contain logo-transparent-shadow" />
         </a>
     </main>
 
