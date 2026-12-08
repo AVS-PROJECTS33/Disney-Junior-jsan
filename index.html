@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -47,38 +46,43 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center 88%;
+            object-position: center 82%;
             z-index: 0;
             pointer-events: none;
         }
 
-        /* Capa sutil para mejorar el contraste de los botones sobre la imagen */
+        /* Capa sutil para mejorar el contraste sobre la imagen */
         .bg-soft-overlay {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.32) 100%);
+            background: radial-gradient(circle at center, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.25) 100%);
             z-index: 1;
             pointer-events: none;
         }
 
-        /* Animación de flotación suave para el botón central */
+        /* Animación de flotación suave para el logotipo */
         .float-gentle {
             animation: floatBounce 3.5s ease-in-out infinite;
         }
 
         @keyframes floatBounce {
             0%, 100% { transform: translateY(0px) scale(1); }
-            50% { transform: translateY(-10px) scale(1.02); }
+            50% { transform: translateY(-8px) scale(1.02); }
         }
 
-        /* Efecto al pulsar el botón gigante */
+        /* Efecto al pulsar el logotipo */
         .magic-btn {
-            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .magic-btn:active {
             transform: scale(0.93) !important;
         }
 
+        /* Sombra y contorno suave para que el logo sin fondo destaque sobre los personajes */
+        .logo-transparent-shadow {
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.85));
+        }
+
         /* Estrellitas brillantes al tocar */
         .sparkle {
             position: absolute;
@@ -95,467 +99,52 @@
 </head>
 <body class="relative flex flex-col items-center justify-between">
 
-    <!-- Imagen de fondo desde GitHub (versión raw directa para que cargue en <img>) -->
+    <!-- Imagen de fondo desde GitHub -->
     <img src="https://raw.githubusercontent.com/AVS-PROJECTS33/Disney-Junior-jsan/main/379569074871421285.jpg" 
          alt="Fondo Disney Junior" 
          class="bg-custom-wallpaper"
          onerror="this.style.display='none'; document.body.style.background='linear-gradient(180deg, #29A8DF 0%, #7ED4F7 65%, #B9E9FC 100%)';">
     
-    <!-- Sombra suave para que destaquen los iconos -->
+    <!-- Sombra suave -->
     <div class="bg-soft-overlay"></div>
 
-    <!-- Barra superior con el icono de Disney+ centrado arriba y el botón de ayuda a la derecha -->
-    <header class="w-full relative flex items-center justify-between p-4 sm:p-6 z-20">
-        <!-- Espaciador izquierdo para centrar perfectamente el logo de Disney+ -->
-        <div class="w-11 h-11"></div>
-
-        <!-- ICONO / LOGOTIPO DE DISNEY+ ARRIBA -->
-        <div class="bg-[#040714]/80 backdrop-blur-md px-6 py-2 rounded-2xl border border-white/25 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex items-center justify-center">
-            <svg viewBox="0 0 220 85" class="h-10 sm:h-12 w-auto" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="disneyPlusArc" x1="0%" y1="50%" x2="100%" y2="50%">
-                        <stop offset="0%" stop-color="#0063E5" stop-opacity="0.1"/>
-                        <stop offset="50%" stop-color="#00D2FF" stop-opacity="0.95"/>
-                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
-                    </linearGradient>
-                </defs>
-                <!-- Arco mágico superior característico de Disney+ -->
-                <path d="M 28 32 Q 105 -4 185 36" fill="none" stroke="url(#disneyPlusArc)" stroke-width="3.5" stroke-linecap="round"/>
-                <!-- Texto Disney -->
-                <text x="18" y="64" font-family="'Fredoka', 'Nunito', sans-serif" font-weight="700" font-size="40" fill="#FFFFFF" letter-spacing="0.5">Disney</text>
-                <!-- Símbolo + en azul brillante -->
-                <path d="M 168 36 V 64 M 154 50 H 182" stroke="#00D2FF" stroke-width="6" stroke-linecap="round"/>
-            </svg>
-        </div>
-
-        <button id="help-btn" aria-label="Ayuda para guardar en iPad o iPhone" class="bg-black/40 hover:bg-black/60 active:scale-95 transition text-white p-2.5 rounded-full backdrop-blur-md border border-white/30 shadow-md">
-            <!-- Icono de información / compartir -->
+    <!-- Barra superior limpia (sin Disney+, solo botón discreto de ayuda a la derecha) -->
+    <header class="w-full relative flex items-center justify-end p-4 sm:p-6 z-20">
+        <button id="help-btn" aria-label="Ayuda para guardar en iPad o iPhone" class="bg-black/35 hover:bg-black/55 active:scale-95 transition text-white p-2.5 rounded-full backdrop-blur-md border border-white/30 shadow-md">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
         </button>
     </header>
 
-    <!-- ZONA CENTRAL INTERACTIVA: El gran icono clásico de Disney Junior -->
-    <main class="relative z-20 flex flex-col items-center justify-start px-4 w-full max-w-sm mt-2 mb-auto">
-        
-        <!-- Tarjeta / Botón Gigante que lleva a YouTube -->
+    <!-- ZONA SUPERIOR-CENTRAL INTERACTIVA: Logotipo apaisado de Disney Junior sin fondo blanco -->
+    <main class="relative z-20 flex flex-col items-center justify-start px-4 w-full max-w-md -mt-2 mb-auto">
         <a id="disney-portal" 
            href="https://www.youtube.com/@DisneyJuniorES/videos" 
-           class="magic-btn float-gentle group relative flex flex-col items-center justify-center focus:outline-none cursor-pointer"
+           class="magic-btn float-gentle group relative flex items-center justify-center w-full focus:outline-none cursor-pointer"
            aria-label="Abrir vídeos de Disney Junior en YouTube">
             
-            <!-- Resplandor detrás del icono -->
-            <div class="absolute -inset-3 bg-white/45 rounded-[2.6rem] blur-xl group-hover:bg-yellow-200/70 transition duration-500"></div>
-
-            <!-- El Icono Cuadrado Redondeado idéntico al de la captura pero limpio y nítido -->
-            <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-[2.4rem] sm:rounded-[2.8rem] shadow-[0_16px_40px_rgba(0,0,0,0.45)] border-[5px] border-white overflow-hidden bg-[#39B5E8] flex items-center justify-center">
-            }
-            100% {
-                transform: translateY(-20vh) scale(1.1) rotate(15deg);
-                opacity: 0;
-            }
-        }
-
-        /* Estrellitas brillantes al tocar */
-        .sparkle {
-            position: absolute;
-            pointer-events: none;
-            animation: popOut 0.8s ease-out forwards;
-            z-index: 50;
-        }
-
-        @keyframes popOut {
-            0% { transform: scale(0) rotate(0deg); opacity: 1; }
-            100% { transform: scale(1.8) rotate(180deg); opacity: 0; }
-        }
-    </style>
-</head>
-<body class="relative flex flex-col items-center justify-between">
-
-    <!-- Fondo animado con rayos de sol -->
-    <div class="sunburst"></div>
-
-    <!-- Contenedor de burbujas de Mickey en el cielo -->
-    <div id="sky-bubbles" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
-
-    <!-- PERSONAJES CLÁSICOS DE DISNEY JUNIOR EN EL CIELO Y PRADERA -->
-    <div class="absolute inset-0 overflow-hidden pointer-events-none z-10">
-
-        <!-- 1. ARRIBA IZQUIERDA: Jake el Pirata (con pañuelo rojo y cabello castaño) -->
-        <div class="dj-character char-bob top-14 left-2 sm:top-16 sm:left-8 w-24 h-24 sm:w-36 sm:h-36">
-            <svg viewBox="0 0 140 140" class="w-full h-full">
-                <!-- Nube suave debajo -->
-                <ellipse cx="70" cy="118" rx="48" ry="14" fill="#FFFFFF" opacity="0.75"/>
-                <circle cx="48" cy="112" r="16" fill="#FFFFFF" opacity="0.75"/>
-                <circle cx="92" cy="112" r="16" fill="#FFFFFF" opacity="0.75"/>
-                <!-- Camisa blanca y chaleco azul -->
-                <path d="M 42 115 L 48 82 L 92 82 L 98 115 Z" fill="#1E6FD9"/>
-                <path d="M 60 82 L 70 112 L 80 82 Z" fill="#FFFFFF"/>
-                <!-- Cabeza -->
-                <circle cx="70" cy="60" r="24" fill="#F9C9A3"/>
-                <!-- Pelo castaño -->
-                <path d="M 45 55 C 44 35 96 35 95 55 C 90 48 50 48 45 55 Z" fill="#5C3818"/>
-                <!-- Pañuelo pirata rojo -->
-                <path d="M 45 48 Q 70 38 95 48 L 93 55 Q 70 46 47 55 Z" fill="#E32619"/>
-                <circle cx="97" cy="52" r="5" fill="#E32619"/>
-                <!-- Ojos y sonrisa -->
-                <circle cx="62" cy="60" r="3" fill="#1D1D1B"/>
-                <circle cx="78" cy="60" r="3" fill="#1D1D1B"/>
-                <path d="M 62 70 Q 70 77 78 70" stroke="#1D1D1B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                <!-- Espada de madera dorada -->
-                <rect x="102" y="65" width="7" height="36" rx="3" fill="#D49B00" transform="rotate(20 102 65)"/>
-                <rect x="94" y="88" width="20" height="5" rx="2" fill="#8C5811" transform="rotate(20 102 65)"/>
-            </svg>
-        </div>
-
-        <!-- 2. ARRIBA DERECHA: La Princesa Sofía (con corona brillante y vestido morado) -->
-        <div class="dj-character char-bob top-14 right-2 sm:top-16 sm:right-8 w-24 h-24 sm:w-36 sm:h-36" style="animation-delay: -1.5s;">
-            <svg viewBox="0 0 140 140" class="w-full h-full">
-                <!-- Nube suave -->
-                <ellipse cx="70" cy="118" rx="48" ry="14" fill="#FFFFFF" opacity="0.75"/>
-                <circle cx="48" cy="112" r="16" fill="#FFFFFF" opacity="0.75"/>
-                <circle cx="92" cy="112" r="16" fill="#FFFFFF" opacity="0.75"/>
-                <!-- Vestido morado -->
-                <path d="M 38 115 L 50 80 L 90 80 L 102 115 Z" fill="#9B5DE5"/>
-                <!-- Amuleto de Avalor -->
-                <ellipse cx="70" cy="92" rx="4" ry="6" fill="#F15BB5" stroke="#FFDD00" stroke-width="1.5"/>
-                <!-- Pelo castaño rizado -->
-                <circle cx="48" cy="64" r="12" fill="#6B4226"/>
-                <circle cx="92" cy="64" r="12" fill="#6B4226"/>
-                <!-- Cabeza -->
-                <circle cx="70" cy="58" r="22" fill="#FDE0C8"/>
-                <!-- Flequillo -->
-                <path d="M 48 52 Q 70 40 92 52 Q 80 46 70 50 Q 60 46 48 52 Z" fill="#6B4226"/>
-                <!-- Tiara / Corona plateada -->
-                <path d="M 55 38 L 60 26 L 70 33 L 80 26 L 85 38 Z" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1.5"/>
-                <circle cx="70" cy="31" r="2.5" fill="#9B5DE5"/>
-                <!-- Ojos y sonrisa -->
-                <circle cx="62" cy="58" r="3" fill="#2563EB"/>
-                <circle cx="78" cy="58" r="3" fill="#2563EB"/>
-                <path d="M 63 68 Q 70 74 77 68" stroke="#E11D48" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            </svg>
-        </div>
-
-        <!-- 3. MEDIO IZQUIERDA (Borde): La Doctora Juguetes -->
-        <div class="dj-character char-sway-left top-[38%] -left-3 sm:left-4 w-24 h-28 sm:w-36 sm:h-40">
-            <svg viewBox="0 0 140 160" class="w-full h-full">
-                <!-- Bata blanca de doctora -->
-                <path d="M 38 145 L 46 86 L 94 86 L 102 145 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
-                <!-- Camiseta de rayas rosa y morado -->
-                <path d="M 58 86 L 70 135 L 82 86 Z" fill="#F472B6"/>
-                <!-- Estetoscopio -->
-                <path d="M 54 88 C 54 115 86 115 86 88" stroke="#EC4899" stroke-width="4" fill="none"/>
-                <circle cx="70" cy="112" r="6" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>
-                <!-- Coletas afro -->
-                <circle cx="42" cy="46" r="14" fill="#271811"/>
-                <circle cx="98" cy="46" r="14" fill="#271811"/>
-                <!-- Cabeza -->
-                <circle cx="70" cy="58" r="23" fill="#8D5524"/>
-                <!-- Diadema morada con flor rosa -->
-                <path d="M 47 52 Q 70 32 93 52" stroke="#A855F7" stroke-width="6" fill="none"/>
-                <circle cx="88" cy="42" r="7" fill="#F472B6"/>
-                <circle cx="88" cy="42" r="3" fill="#FFDD00"/>
-                <!-- Ojos y sonrisa -->
-                <circle cx="62" cy="58" r="3" fill="#1D1D1B"/>
-                <circle cx="78" cy="58" r="3" fill="#1D1D1B"/>
-                <path d="M 62 68 Q 70 76 78 68" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
-            </svg>
-        </div>
-
-        <!-- 4. MEDIO DERECHA (Borde): Kion (La Guardia del León) -->
-        <div class="dj-character char-sway-right top-[38%] -right-3 sm:right-4 w-24 h-28 sm:w-36 sm:h-40">
-            <svg viewBox="0 0 140 160" class="w-full h-full">
-                <!-- Cuerpo de cachorro de león -->
-                <path d="M 44 145 L 50 92 L 90 92 L 96 145 Z" fill="#FBBF24"/>
-                <!-- Orejas de león -->
-                <circle cx="48" cy="44" r="11" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
-                <circle cx="92" cy="44" r="11" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
-                <!-- Cabeza -->
-                <circle cx="70" cy="64" r="25" fill="#FBBF24"/>
-                <!-- Cresta roja característica de Kion -->
-                <path d="M 58 42 Q 70 18 82 42 Q 76 46 70 44 Q 64 46 58 42 Z" fill="#DC2626"/>
-                <!-- Hocico crema -->
-                <ellipse cx="70" cy="72" rx="12" ry="9" fill="#FEF3C7"/>
-                <polygon points="65,67 75,67 70,73" fill="#B45309"/>
-                <!-- Ojos y sonrisa -->
-                <circle cx="60" cy="59" r="3.2" fill="#1D1D1B"/>
-                <circle cx="80" cy="59" r="3.2" fill="#1D1D1B"/>
-                <path d="M 63 75 Q 70 81 77 75" stroke="#1D1D1B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            </svg>
-        </div>
-
-        <!-- 5. ABAJO IZQUIERDA (En la pradera): MICKEY MOUSE saludando -->
-        <div class="dj-character char-sway-left bottom-2 left-1 sm:bottom-4 sm:left-10 w-28 h-32 sm:w-44 sm:h-48">
-            <svg viewBox="0 0 160 170" class="w-full h-full">
-                <!-- Cuerpo y pantalón rojo -->
-                <rect x="52" y="102" width="56" height="58" rx="14" fill="#1D1D1B"/>
-                <rect x="50" y="122" width="60" height="42" rx="10" fill="#E32619"/>
-                <!-- Botones amarillos -->
-                <ellipse cx="68" cy="138" rx="5" ry="7" fill="#FFDD00"/>
-                <ellipse cx="92" cy="138" rx="5" ry="7" fill="#FFDD00"/>
-                <!-- Mano blanca saludando -->
-                <circle cx="32" cy="100" r="14" fill="#FFFFFF" stroke="#1D1D1B" stroke-width="2"/>
-                <!-- Orejas de Mickey -->
-                <circle cx="46" cy="36" r="22" fill="#1D1D1B"/>
-                <circle cx="114" cy="36" r="22" fill="#1D1D1B"/>
-                <!-- Cabeza negra -->
-                <circle cx="80" cy="68" r="32" fill="#1D1D1B"/>
-                <!-- Rostro color piel -->
-                <ellipse cx="80" cy="74" rx="23" ry="21" fill="#FDE0C8"/>
-                <ellipse cx="71" cy="64" rx="9" ry="12" fill="#FDE0C8"/>
-                <ellipse cx="89" cy="64" rx="9" ry="12" fill="#FDE0C8"/>
-                <!-- Ojos, nariz y sonrisa -->
-                <ellipse cx="73" cy="65" rx="3.5" ry="6" fill="#1D1D1B"/>
-                <ellipse cx="87" cy="65" rx="3.5" ry="6" fill="#1D1D1B"/>
-                <ellipse cx="80" cy="75" rx="6" ry="4" fill="#1D1D1B"/>
-                <path d="M 66 82 Q 80 94 94 82" stroke="#1D1D1B" stroke-width="3" fill="none" stroke-linecap="round"/>
-            </svg>
-        </div>
-
-        <!-- 6. ABAJO DERECHA (En la pradera): MINNIE MOUSE con su lazo rojo -->
-        <div class="dj-character char-sway-right bottom-2 right-1 sm:bottom-4 sm:right-10 w-28 h-32 sm:w-44 sm:h-48">
-            <svg viewBox="0 0 160 170" class="w-full h-full">
-                <!-- Vestido rojo con lunares blancos -->
-                <path d="M 42 162 L 56 105 L 104 105 L 118 162 Z" fill="#E32619"/>
-                <circle cx="66" cy="130" r="4" fill="#FFFFFF"/>
-                <circle cx="94" cy="130" r="4" fill="#FFFFFF"/>
-                <circle cx="80" cy="146" r="4" fill="#FFFFFF"/>
-                <circle cx="58" cy="150" r="4" fill="#FFFFFF"/>
-                <circle cx="102" cy="150" r="4" fill="#FFFFFF"/>
-                <!-- Orejas de Minnie -->
-                <circle cx="46" cy="36" r="22" fill="#1D1D1B"/>
-                <circle cx="114" cy="36" r="22" fill="#1D1D1B"/>
-                <!-- Cabeza negra -->
-                <circle cx="80" cy="68" r="32" fill="#1D1D1B"/>
-                <!-- Gran Lazo Rojo con lunares blancos -->
-                <path d="M 80 34 L 52 18 L 56 46 Z" fill="#E32619"/>
-                <path d="M 80 34 L 108 18 L 104 46 Z" fill="#E32619"/>
-                <circle cx="80" cy="34" r="8" fill="#E32619"/>
-                <circle cx="62" cy="28" r="2.5" fill="#FFFFFF"/>
-                <circle cx="98" cy="28" r="2.5" fill="#FFFFFF"/>
-                <!-- Rostro -->
-                <ellipse cx="80" cy="74" rx="23" ry="21" fill="#FDE0C8"/>
-                <ellipse cx="71" cy="64" rx="9" ry="12" fill="#FDE0C8"/>
-                <ellipse cx="89" cy="64" rx="9" ry="12" fill="#FDE0C8"/>
-                <!-- Ojos con pestañas, nariz y sonrisa -->
-                <ellipse cx="73" cy="65" rx="3.5" ry="6" fill="#1D1D1B"/>
-                <ellipse cx="87" cy="65" rx="3.5" ry="6" fill="#1D1D1B"/>
-                <ellipse cx="80" cy="75" rx="6" ry="4" fill="#1D1D1B"/>
-                <path d="M 66 82 Q 80 94 94 82" stroke="#1D1D1B" stroke-width="3" fill="none" stroke-linecap="round"/>
-            </svg>
-        </div>
-
-        <!-- 7. ABAJO CENTRO-IZQUIERDA (Asomando): PATO DONALD -->
-        <div class="dj-character char-bob bottom-0 left-[24%] sm:left-[28%] w-20 h-24 sm:w-28 sm:h-32" style="animation-delay: -0.8s;">
-            <svg viewBox="0 0 120 130" class="w-full h-full">
-                <!-- Traje marinero azul -->
-                <path d="M 32 130 L 38 86 L 82 86 L 88 130 Z" fill="#1D4ED8"/>
-                <polygon points="50,86 60,108 70,86" fill="#FFFFFF"/>
-                <polygon points="56,96 64,96 60,112" fill="#E32619"/>
-                <!-- Cabeza blanca -->
-                <circle cx="60" cy="58" r="24" fill="#FFFFFF"/>
-                <!-- Gorra de marinero azul -->
-                <ellipse cx="60" cy="34" rx="22" ry="9" fill="#2563EB"/>
-                <rect x="44" y="32" width="32" height="6" fill="#1D1D1B"/>
-                <!-- Ojos -->
-                <ellipse cx="52" cy="54" rx="3.5" ry="6" fill="#1D1D1B"/>
-                <ellipse cx="68" cy="54" rx="3.5" ry="6" fill="#1D1D1B"/>
-                <!-- Pico naranja -->
-                <ellipse cx="60" cy="68" rx="18" ry="9" fill="#F97316"/>
-                <path d="M 46 68 Q 60 75 74 68" stroke="#C2410C" stroke-width="2" fill="none"/>
-            </svg>
-        </div>
-
-        <!-- 8. ABAJO CENTRO-DERECHA (Asomando): HENRY MONSTRUITO -->
-        <div class="dj-character char-bob bottom-0 right-[24%] sm:right-[28%] w-20 h-24 sm:w-28 sm:h-32" style="animation-delay: -2.1s;">
-            <svg viewBox="0 0 120 130" class="w-full h-full">
-                <!-- Cuerpo monstruito amarillo -->
-                <path d="M 30 130 C 30 75 90 75 90 130 Z" fill="#FACC15"/>
-                <!-- Cuernos azules -->
-                <path d="M 40 46 L 30 26 L 50 40 Z" fill="#38BDF8"/>
-                <path d="M 80 46 L 90 26 L 70 40 Z" fill="#38BDF8"/>
-                <!-- Cabeza amarilla -->
-                <circle cx="60" cy="60" r="25" fill="#FACC15"/>
-                <!-- Ojos grandes simpáticos -->
-                <circle cx="51" cy="56" r="6" fill="#FFFFFF"/>
-                <circle cx="69" cy="56" r="6" fill="#FFFFFF"/>
-                <circle cx="51" cy="56" r="3" fill="#1D1D1B"/>
-                <circle cx="69" cy="56" r="3" fill="#1D1D1B"/>
-                <!-- Sonrisa con dientecitos -->
-                <path d="M 46 68 Q 60 80 74 68" stroke="#1D1D1B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                <polygon points="52,70 55,75 58,71" fill="#FFFFFF"/>
-                <polygon points="62,71 65,75 68,70" fill="#FFFFFF"/>
-            </svg>
-        </div>
-
-    </div>
-
-    <!-- Barra superior muy limpia: solo un botón discreto para padres si quieren ver instrucciones iOS -->
-    <header class="w-full flex justify-between items-center p-4 sm:p-6 z-20">
-        <div class="flex items-center space-x-2 bg-white/30 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/40 shadow-sm">
-            <span class="w-3 h-3 rounded-full bg-yellow-300 animate-pulse"></span>
-            <span class="text-white font-bold text-sm sm:text-base tracking-wide drop-shadow">¡Hola!</span>
-        </div>
-
-        <button id="help-btn" aria-label="Ayuda para guardar en iPad o iPhone" class="bg-white/30 hover:bg-white/50 active:scale-95 transition text-white p-2.5 rounded-full backdrop-blur-md border border-white/40 shadow-sm">
-            <!-- Icono de información / compartir -->
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-        </button>
-    </header>
-
-    <!-- ZONA CENTRAL INTERACTIVA: El gran icono clásico de Disney Junior -->
-    <main class="relative z-20 flex flex-col items-center justify-center px-4 w-full max-w-lg my-auto">
-        
-        <!-- Tarjeta / Botón Gigante que lleva a YouTube -->
-        <a id="disney-portal" 
-           href="https://www.youtube.com/@DisneyJuniorES/videos" 
-           class="magic-btn float-gentle group relative flex flex-col items-center justify-center focus:outline-none cursor-pointer"
-           aria-label="Abrir vídeos de Disney Junior en YouTube">
-            
-            <!-- Resplandor detrás del icono -->
-            <div class="absolute -inset-4 bg-white/40 rounded-[3.2rem] blur-xl group-hover:bg-yellow-200/60 transition duration-500"></div>
-
-            <!-- El Icono Cuadrado Redondeado idéntico al de la captura pero limpio y nítido -->
-            <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-[3rem] sm:rounded-[3.8rem] shadow-[0_20px_50px_rgba(0,0,0,0.28)] border-[6px] border-white overflow-hidden bg-[#39B5E8] flex items-center justify-center">
-                
-                <!-- SVG de alta precisión recreando exactamente el icono de la imagen -->
-                <svg viewBox="0 0 512 512" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <!-- Degradado del cielo -->
-                        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#35AEE2"/>
-                            <stop offset="55%" stop-color="#87D8F8"/>
-                            <stop offset="100%" stop-color="#BCEBFC"/>
-                        </linearGradient>
-                        <!-- Degradado del césped -->
-                        <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#76C63E"/>
-                            <stop offset="100%" stop-color="#539E23"/>
-                        </linearGradient>
-                        <!-- Sombra suave para las letras -->
-                        <filter id="textShadow" x="-10%" y="-10%" width="120%" height="120%">
-                            <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#1E4610" flood-opacity="0.35"/>
-                        </filter>
-                    </defs>
-
-                    <!-- Fondo Cielo -->
-                    <rect width="512" height="512" fill="url(#skyGrad)"/>
-
-                    <!-- Círculos / Siluetas de Mickey sutiles en el cielo -->
-                    <g fill="#FFFFFF" opacity="0.18">
-                        <circle cx="110" cy="120" r="55"/>
-                        <circle cx="65" cy="75" r="32"/>
-                        <circle cx="155" cy="75" r="32"/>
-
-                        <circle cx="380" cy="140" r="65"/>
-                        <circle cx="330" cy="85" r="38"/>
-                        <circle cx="430" cy="85" r="38"/>
-
-                        <circle cx="240" cy="180" r="75"/>
-                    </g>
-
-                    <!-- Colina Verde (Pradera) -->
-                    <path d="M -30 315 Q 256 265 542 315 L 542 530 L -30 530 Z" fill="url(#grassGrad)"/>
-
-                    <!-- Siluetas de Mickey en el césped -->
-                    <g fill="#478D1B" opacity="0.35">
-                        <circle cx="95" cy="410" r="26"/>
-                        <circle cx="72" cy="388" r="15"/>
-                        <circle cx="118" cy="388" r="15"/>
-
-                        <circle cx="256" cy="445" r="30"/>
-                        <circle cx="230" cy="420" r="17"/>
-                        <circle cx="282" cy="420" r="17"/>
-
-                        <circle cx="415" cy="395" r="24"/>
-                        <circle cx="394" cy="375" r="14"/>
-                        <circle cx="436" cy="375" r="14"/>
-
-                        <circle cx="165" cy="480" r="22"/>
-                        <circle cx="345" cy="475" r="22"/>
-                    </g>
-
-                    <!-- Grupo del Logotipo "Disney Junior" -->
-                    <g filter="url(#textShadow)">
-                        
-                        <!-- Texto "Disney" estilo clásico -->
-                        <text x="52" y="242" 
-                              font-family="'Fredoka', 'Comic Sans MS', cursive, sans-serif" 
-                              font-weight="700" 
-                              font-size="78" 
-                              fill="#1D1D1B" 
-                              letter-spacing="-1"
-                              transform="rotate(-4 140 230)">Disney</text>
-
-                        <!-- Letras rojas gruesas de "Junior" -->
-                        <!-- J -->
-                        <path d="M 88 232 L 126 232 L 126 305 C 126 334 106 346 78 346 C 56 346 42 336 38 320 L 66 308 C 68 315 73 318 79 318 C 86 318 88 312 88 302 Z" fill="#E32619"/>
-                        
-                        <!-- u -->
-                        <path d="M 136 266 L 170 266 L 170 306 C 170 315 174 319 181 319 C 188 319 192 315 192 306 L 192 266 L 226 266 L 226 343 L 194 343 L 194 333 C 187 341 177 345 166 345 C 147 345 136 332 136 310 Z" fill="#E32619"/>
-                        
-                        <!-- n -->
-                        <path d="M 236 266 L 268 266 L 268 276 C 275 268 285 264 296 264 C 315 264 326 277 326 299 L 326 343 L 292 343 L 292 303 C 292 294 288 290 281 290 C 274 290 270 294 270 303 L 270 343 L 236 343 Z" fill="#E32619"/>
-                        
-                        <!-- i (Pantalón de Mickey con botones amarillos y cabeza de Mickey arriba) -->
-                        <g>
-                            <!-- Cuerpo de la 'i' -->
-                            <rect x="336" y="266" width="34" height="77" rx="4" fill="#E32619"/>
-                            <!-- Cintura negra del pantalón de Mickey -->
-                            <rect x="336" y="266" width="34" height="22" rx="3" fill="#1D1D1B"/>
-                            <!-- Dos botones amarillos -->
-                            <circle cx="346" cy="300" r="4.5" fill="#FFDD00"/>
-                            <circle cx="360" cy="300" r="4.5" fill="#FFDD00"/>
-                            
-                            <!-- Punto de la 'i' con forma de cabeza de Mickey Mouse -->
-                            <g transform="translate(353, 232) rotate(-10)">
-                                <circle cx="0" cy="0" r="18" fill="#1D1D1B"/>
-                                <circle cx="-16" cy="-14" r="11" fill="#1D1D1B"/>
-                                <circle cx="16" cy="-14" r="11" fill="#1D1D1B"/>
-                            </g>
-                        </g>
-
-                        <!-- o -->
-                        <path d="M 416 264 C 442 264 460 281 460 304 C 460 328 442 345 416 345 C 390 345 372 328 372 304 C 372 281 390 264 416 264 Z M 416 291 C 408 291 403 297 403 304 C 403 312 408 318 416 318 C 424 318 429 312 429 304 C 429 297 424 291 416 291 Z" fill="#E32619"/>
-
-                        <!-- r -->
-                        <path d="M 466 266 L 496 266 L 496 279 C 501 269 509 264 520 264 L 520 296 C 505 295 498 301 498 315 L 498 343 L 466 343 Z" fill="#E32619" transform="translate(-8, 0) scale(0.95, 1)"/>
-                    </g>
-                </svg>
-
-                <!-- Brillo cristalino superior estilo icono clásico de iOS -->
-                <div class="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-black/10 pointer-events-none"></div>
-            </div>
-
-            <!-- Botón de acción claro y grande debajo del icono -->
-            <div class="mt-4 bg-[#FFDD00] hover:bg-[#FFE63B] text-[#1D1D1B] font-black text-xl sm:text-2xl px-7 py-3 rounded-full shadow-[0_6px_0_#D49B00,0_12px_20px_rgba(0,0,0,0.4)] border-4 border-white flex items-center space-x-3 transition-all">
-                <!-- Icono Play grande -->
-                <span class="bg-[#E32619] text-white w-9 h-9 rounded-full flex items-center justify-center shadow-inner">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </span>
-                <span>VER VÍDEOS</span>
-            </div>
+            <!-- Imagen del logo procesada para quitarle el fondo blanco -->
+            <img id="dj-logo-img"
+                 src="https://raw.githubusercontent.com/AVS-PROJECTS33/Disney-Junior-jsan/main/Disney%20Junior%20Logo.jpg"
+                 crossorigin="anonymous"
+                 alt="Disney Junior"
+                 class="w-[92%] max-w-[360px] h-auto object-contain logo-transparent-shadow" />
         </a>
-
     </main>
 
     <!-- Indicador inferior limpio sobre el fondo -->
     <footer class="relative z-20 pb-5 px-4">
         <div class="bg-black/35 backdrop-blur-md px-5 py-1.5 rounded-full border border-white/25">
             <p class="text-white font-bold text-sm sm:text-base tracking-wide drop-shadow">
-                Toca el dibujo para entrar
+                Toca Disney Junior para ver vídeos
             </p>
         </div>
     </footer>
 
     <!-- Modal de instrucciones para añadir a la pantalla de inicio en iPhone / iPad -->
     <div id="ios-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-[#39B5E8] text-center relative animate-[popOut_0.25s_ease-out_reverse]">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-[#39B5E8] text-center relative">
             <h2 class="text-2xl font-black text-[#1D1D1B] mb-2">📱 Poner en Pantalla de Inicio</h2>
             <p class="text-gray-600 text-base mb-5 leading-relaxed">
                 Para que aparezca como una App real en el iPad o iPhone con el icono clásico de <strong>Disney Junior</strong>:
@@ -587,11 +176,90 @@
 
     <script>
         /**
+         * Elimina automáticamente el fondo blanco de la imagen JPG del logotipo
+         * convirtiendo los píxeles blancos/casi blancos en transparentes y recortando
+         * los márgenes vacíos para que se vea nítido y grande sobre el fondo.
+         */
+        function makeLogoTransparent() {
+            const img = document.getElementById('dj-logo-img');
+            if (!img) return;
+
+            const processImage = () => {
+                try {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = img.naturalWidth;
+                    canvas.height = img.naturalHeight;
+                    ctx.drawImage(img, 0, 0);
+
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const data = imgData.data;
+
+                    let minX = canvas.width, minY = canvas.height, maxX = 0, maxY = 0;
+
+                    for (let y = 0; y < canvas.height; y++) {
+                        for (let x = 0; x < canvas.width; x++) {
+                            const i = (y * canvas.width + x) * 4;
+                            const r = data[i];
+                            const g = data[i + 1];
+                            const b = data[i + 2];
+
+                            // Detectar blanco y bordes suavizados cercanos al blanco
+                            const whiteness = Math.min(r, g, b);
+                            if (whiteness > 240) {
+                                data[i + 3] = 0; // Totalmente transparente
+                            } else if (whiteness > 215) {
+                                // Suavizado anti-aliasing en los bordes
+                                data[i + 3] = Math.round(((240 - whiteness) / 25) * 255);
+                            }
+
+                            // Calcular límites reales del logotipo visible para recortar espacio blanco sobrante
+                            if (data[i + 3] > 20) {
+                                if (x < minX) minX = x;
+                                if (x > maxX) maxX = x;
+                                if (y < minY) minY = y;
+                                if (y > maxY) maxY = y;
+                            }
+                        }
+                    }
+
+                    ctx.putImageData(imgData, 0, 0);
+
+                    // Recortar al área exacta del logo con un pequeño margen de 8px
+                    if (maxX > minX && maxY > minY) {
+                        const pad = 8;
+                        const cropX = Math.max(0, minX - pad);
+                        const cropY = Math.max(0, minY - pad);
+                        const cropW = Math.min(canvas.width - cropX, (maxX - minX) + pad * 2);
+                        const cropH = Math.min(canvas.height - cropY, (maxY - minY) + pad * 2);
+
+                        const trimmedCanvas = document.createElement('canvas');
+                        trimmedCanvas.width = cropW;
+                        trimmedCanvas.height = cropH;
+                        trimmedCanvas.getContext('2d').drawImage(
+                            canvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH
+                        );
+                        img.src = trimmedCanvas.toDataURL('image/png');
+                    } else {
+                        img.src = canvas.toDataURL('image/png');
+                    }
+                } catch (e) {
+                    // Respaldo CSS si hay restricción de CORS en algún navegador local
+                    img.style.mixBlendMode = 'multiply';
+                }
+            };
+
+            if (img.complete && img.naturalWidth > 0) {
+                processImage();
+            } else {
+                img.addEventListener('load', processImage, { once: true });
+            }
+        }
+
+        /**
          * TRUCO INVISIBLE PARA iOS (apple-touch-icon):
-         * Safari en iOS no acepta imágenes SVG directas como icono de pantalla de inicio,
-         * ni lee bien enlaces relativos si se guarda como archivo local.
-         * Este script dibuja el icono cuadrado (sin bordes transparentes, porque iOS los recorta solo)
-         * en un canvas invisible, lo convierte a PNG DataURL y lo inyecta en <link rel="apple-touch-icon">.
+         * Genera el icono cuadrado clásico en PNG DataURL y lo inyecta en <link rel="apple-touch-icon">
+         * para que al añadirlo a la pantalla de inicio en iPhone/iPad aparezca perfecto.
          */
         function generateAppleTouchIcon() {
             try {
@@ -599,7 +267,7 @@
                 const ctx = canvas.getContext('2d');
                 const size = 512;
 
-                // 1. Fondo Cielo Azul (cuadrado completo, iOS aplica las esquinas redondeadas automáticamente)
+                // 1. Fondo Cielo Azul
                 const skyGrad = ctx.createLinearGradient(0, 0, 0, size);
                 skyGrad.addColorStop(0, '#35AEE2');
                 skyGrad.addColorStop(0.55, '#87D8F8');
@@ -607,20 +275,16 @@
                 ctx.fillStyle = skyGrad;
                 ctx.fillRect(0, 0, size, size);
 
-                // Función auxiliar para dibujar siluetas de Mickey
                 function drawMickeyHead(x, y, r, color, alpha) {
                     ctx.save();
                     ctx.globalAlpha = alpha;
                     ctx.fillStyle = color;
-                    // Cabeza
                     ctx.beginPath();
                     ctx.arc(x, y, r, 0, Math.PI * 2);
                     ctx.fill();
-                    // Oreja izquierda
                     ctx.beginPath();
                     ctx.arc(x - r * 0.85, y - r * 0.8, r * 0.58, 0, Math.PI * 2);
                     ctx.fill();
-                    // Oreja derecha
                     ctx.beginPath();
                     ctx.arc(x + r * 0.85, y - r * 0.8, r * 0.58, 0, Math.PI * 2);
                     ctx.fill();
@@ -645,12 +309,16 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Siluetas de Mickey en el césped
                 drawMickeyHead(95, 415, 26, '#478D1B', 0.35);
                 drawMickeyHead(256, 445, 30, '#478D1B', 0.35);
                 drawMickeyHead(415, 400, 25, '#478D1B', 0.35);
 
-                // 3. Texto "Disney"
+                // 3. Logotipo centrado dentro del icono de iOS
+                ctx.save();
+                ctx.translate(256, 256);
+                ctx.scale(0.82, 0.82);
+                ctx.translate(-256, -256);
+
                 ctx.save();
                 ctx.translate(65, 240);
                 ctx.rotate(-0.06);
@@ -662,38 +330,29 @@
                 ctx.fillText('Disney', 0, 0);
                 ctx.restore();
 
-                // 4. Texto "Junior" en rojo vibrante
-                ctx.save();
                 ctx.font = '900 118px "Fredoka", "Arial Black", sans-serif';
                 ctx.fillStyle = '#E32619';
                 ctx.shadowColor = 'rgba(20, 50, 10, 0.35)';
                 ctx.shadowBlur = 8;
                 ctx.shadowOffsetY = 6;
                 
-                // Dibujamos "Jun" y "or" dejando espacio para la "i" personalizada
                 ctx.fillText('Jun', 45, 342);
                 ctx.fillText('or', 368, 342);
 
-                // La letra "i" estilo pantalón de Mickey
-                // Base roja
                 ctx.fillStyle = '#E32619';
                 ctx.fillRect(326, 264, 34, 78);
-                // Cintura negra
                 ctx.shadowColor = 'transparent';
                 ctx.fillStyle = '#1D1D1B';
                 ctx.fillRect(326, 264, 34, 22);
-                // Botones amarillos
                 ctx.fillStyle = '#FFDD00';
                 ctx.beginPath();
                 ctx.arc(336, 298, 4.5, 0, Math.PI * 2);
                 ctx.arc(350, 298, 4.5, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Cabeza de Mickey como punto de la "i"
                 drawMickeyHead(343, 232, 18, '#1D1D1B', 1);
                 ctx.restore();
 
-                // Exportar a PNG Data URL e inyectar en el <head> para iOS
                 const pngDataUrl = canvas.toDataURL('image/png');
                 const appleIconLink = document.getElementById('ios-app-icon');
                 const favIconLink = document.getElementById('favicon-icon');
@@ -707,40 +366,7 @@
         }
 
         /**
-         * Genera siluetas suaves de Mickey flotando en el cielo para dar vida al fondo
-         */
-        function createFloatingBubbles() {
-            const container = document.getElementById('sky-bubbles');
-            const bubbleCount = 8;
-
-            for (let i = 0; i < bubbleCount; i++) {
-                const bubble = document.createElement('div');
-                bubble.className = 'mickey-bubble';
-                
-                const size = Math.floor(Math.random() * 60) + 40; // Entre 40px y 100px
-                const left = Math.floor(Math.random() * 90);
-                const duration = Math.floor(Math.random() * 15) + 18; // Muy lento y relajante
-                const delay = Math.floor(Math.random() * 15);
-
-                bubble.style.width = `${size}px`;
-                bubble.style.height = `${size}px`;
-                bubble.style.left = `${left}%`;
-                bubble.style.animationDuration = `${duration}s`;
-                bubble.style.animationDelay = `-${delay}s`;
-
-                bubble.innerHTML = `
-                    <svg viewBox="0 0 100 100" fill="white">
-                        <circle cx="50" cy="58" r="28"/>
-                        <circle cx="26" cy="34" r="16"/>
-                        <circle cx="74" cy="34" r="16"/>
-                    </svg>
-                `;
-                container.appendChild(bubble);
-            }
-        }
-
-        /**
-         * Sonido mágico suave (campanillas) generado con Web Audio API sin archivos externos
+         * Sonido mágico suave (campanillas) generado con Web Audio API
          */
         function playMagicChime() {
             try {
@@ -748,7 +374,7 @@
                 if (!AudioCtx) return;
                 const ctx = new AudioCtx();
                 
-                const notes = [523.25, 659.25, 783.99, 1046.50]; // Do, Mi, Sol, Do alto (acorde alegre)
+                const notes = [523.25, 659.25, 783.99, 1046.50];
                 notes.forEach((freq, index) => {
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
@@ -765,9 +391,7 @@
                     osc.start(ctx.currentTime + index * 0.06);
                     osc.stop(ctx.currentTime + index * 0.06 + 0.42);
                 });
-            } catch (e) {
-                // Ignorar si el navegador bloquea el audio
-            }
+            } catch (e) {}
         }
 
         /**
@@ -788,8 +412,8 @@
             }
         }
 
-        // Inicialización al cargar la página
         window.addEventListener('DOMContentLoaded', () => {
+            makeLogoTransparent();
             generateAppleTouchIcon();
 
             const portalBtn = document.getElementById('disney-portal');
@@ -797,7 +421,6 @@
             const modal = document.getElementById('ios-modal');
             const closeModal = document.getElementById('close-modal');
 
-            // Al tocar el icono central: sonido mágico + destellos + redirección
             portalBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 playMagicChime();
@@ -807,13 +430,11 @@
                 const centerY = e.clientY || (rect.top + rect.height / 2);
                 spawnSparkles(centerX, centerY);
 
-                // Pequeña pausa de 280ms para que disfrute el sonido y la animación antes de abrir YouTube
                 setTimeout(() => {
                     window.location.href = 'https://www.youtube.com/@DisneyJuniorES/videos';
                 }, 280);
             });
 
-            // Abrir y cerrar modal de ayuda para iOS
             helpBtn.addEventListener('click', () => {
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
