@@ -283,7 +283,9 @@
             <!-- Botón Disney+ -->
             <a
                 id="disney-plus-btn"
-                href="https://www.disneyplus.com/"
+                href="https://www.disneyplus.com/home"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Abrir aplicación Disney+"
                 class="app-launch-btn w-full h-[54px] rounded-2xl border-2 border-sky-300/80 shadow-[0_8px_20px_rgba(0,0,0,0.45)] flex items-center justify-center px-5 cursor-pointer"
                 style="background: linear-gradient(135deg, #050E2F 0%, #0D3178 55%, #1372B8 100%);"
@@ -310,6 +312,8 @@
             <a
                 id="movistar-plus-btn"
                 href="https://ver.movistarplus.es/"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Abrir aplicación Movistar+"
                 class="app-launch-btn w-full h-[54px] rounded-2xl border-2 border-cyan-300/80 shadow-[0_8px_20px_rgba(0,0,0,0.45)] flex items-center justify-center px-5 cursor-pointer"
                 style="background: linear-gradient(135deg, #04152D 0%, #004F9E 58%, #00A9E0 100%);"
@@ -435,19 +439,34 @@
                 <li><strong>3.</strong> Elige <strong>«Añadir a pantalla de inicio»</strong>.</li>
             </ol>
 
-            <!-- Opción garantizada con Atajos de iOS para abrir Movistar+ directo -->
-            <div class="text-left text-xs text-slate-700 space-y-2 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="font-bold text-slate-900 text-sm">📺 Movistar+ directo (Atajo iOS)</span>
+            <!-- Opciones garantizadas con Atajos de iOS para abrir Disney+ y Movistar+ directo -->
+            <div class="text-left text-xs text-slate-700 space-y-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                <div class="font-bold text-slate-900 text-sm">🚀 Abrir apps directas en iOS (Atajos)</div>
+                <p class="leading-relaxed text-slate-600">
+                    Si desde el icono de inicio iOS abre la web en vez de la app, crea en la app <strong>Atajos</strong> del iPhone un atajo con la única acción <em>«Abrir app»</em> y activa su casilla:
+                </p>
+                <label class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer">
+                    <div>
+                        <div class="font-bold text-slate-900 text-xs">✨ Disney+ directo</div>
+                        <div class="text-[11px] text-slate-500">Atajo llamado: <strong>DisneyPlus</strong></div>
+                    </div>
+                    <input
+                        id="disney-shortcut-toggle"
+                        type="checkbox"
+                        class="w-5 h-5 accent-sky-600 cursor-pointer"
+                    />
+                </label>
+                <label class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer">
+                    <div>
+                        <div class="font-bold text-slate-900 text-xs">📺 Movistar+ directo</div>
+                        <div class="text-[11px] text-slate-500">Atajo llamado: <strong>MovistarPlus</strong></div>
+                    </div>
                     <input
                         id="movistar-shortcut-toggle"
                         type="checkbox"
                         class="w-5 h-5 accent-sky-600 cursor-pointer"
                     />
-                </div>
-                <p class="leading-relaxed text-slate-600">
-                    Si Movistar+ sigue abriendo la web en tu iPhone/iPad: abre la app <strong>Atajos</strong>, crea un atajo llamado <strong>MovistarPlus</strong> con una sola acción (<em>Abrir app → Movistar Plus+</em>) y activa esta casilla.
-                </p>
+                </label>
             </div>
 
             <button
@@ -1367,27 +1386,33 @@
         ];
 
         /**
-         * Configura los enlaces nativos de Disney+ y Movistar+ según el sistema operativo.
-         * En iOS se evita preventDefault() y temporizadores de redirección a web para que
-         * Safari/PWA lance directamente la aplicación nativa instalada.
+         * Configura los enlaces de Disney+ y Movistar+ según el sistema operativo.
+         * En iOS se usa Universal Link (/home) o Atajo de iOS (shortcuts://) para evitar
+         * el error "dirección no válida" de esquemas antiguos no registrados.
          */
-        function configureStreamingLinks(disneyBtn, movistarBtn, useMovistarShortcut) {
+        function configureStreamingLinks(disneyBtn, movistarBtn, useDisneyShortcut, useMovistarShortcut) {
             const ua = navigator.userAgent || '';
             const isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
             const isAndroid = /Android/i.test(ua);
 
             if (disneyBtn) {
                 if (isIOS) {
-                    // Esquema nativo directo de Disney+ en iOS (sin redirección a la web)
-                    disneyBtn.href = 'disneyplus://';
-                    disneyBtn.removeAttribute('target');
-                    disneyBtn.removeAttribute('rel');
+                    if (useDisneyShortcut) {
+                        disneyBtn.href = 'shortcuts://run-shortcut?name=DisneyPlus';
+                        disneyBtn.removeAttribute('target');
+                        disneyBtn.removeAttribute('rel');
+                    } else {
+                        // Universal Link oficial a la portada interna de la app Disney+
+                        disneyBtn.href = 'https://www.disneyplus.com/home';
+                        disneyBtn.target = '_blank';
+                        disneyBtn.rel = 'noopener noreferrer';
+                    }
                 } else if (isAndroid) {
-                    disneyBtn.href = 'intent://www.disneyplus.com/#Intent;scheme=https;package=com.disney.disneyplus;S.browser_fallback_url=https%3A%2F%2Fwww.disneyplus.com%2F;end';
+                    disneyBtn.href = 'intent://www.disneyplus.com/home#Intent;scheme=https;package=com.disney.disneyplus;S.browser_fallback_url=https%3A%2F%2Fwww.disneyplus.com%2Fhome;end';
                     disneyBtn.removeAttribute('target');
                     disneyBtn.removeAttribute('rel');
                 } else {
-                    disneyBtn.href = 'https://www.disneyplus.com/';
+                    disneyBtn.href = 'https://www.disneyplus.com/home';
                     disneyBtn.target = '_blank';
                     disneyBtn.rel = 'noopener noreferrer';
                 }
@@ -1396,12 +1421,10 @@
             if (movistarBtn) {
                 if (isIOS) {
                     if (useMovistarShortcut) {
-                        // Lanza el Atajo de iOS "MovistarPlus" para abrir la app nativa directamente
                         movistarBtn.href = 'shortcuts://run-shortcut?name=MovistarPlus';
                         movistarBtn.removeAttribute('target');
                         movistarBtn.removeAttribute('rel');
                     } else {
-                        // Enlace nativo directo (sin preventDefault) para permitir Universal Link en iOS
                         movistarBtn.href = 'https://ver.movistarplus.es/';
                         movistarBtn.target = '_blank';
                         movistarBtn.rel = 'noopener noreferrer';
@@ -1568,11 +1591,25 @@
             }
 
             // Configurar apertura directa en apps nativas (sin preventDefault para no bloquear iOS)
+            const disneyShortcutToggle = document.getElementById('disney-shortcut-toggle');
             const movistarShortcutToggle = document.getElementById('movistar-shortcut-toggle');
+            let useDisneyShortcut = false;
             let useMovistarShortcut = false;
             try {
+                useDisneyShortcut = localStorage.getItem('dj_disney_ios_shortcut') === '1';
                 useMovistarShortcut = localStorage.getItem('dj_movistar_ios_shortcut') === '1';
             } catch (e) {}
+
+            if (disneyShortcutToggle) {
+                disneyShortcutToggle.checked = useDisneyShortcut;
+                disneyShortcutToggle.addEventListener('change', () => {
+                    useDisneyShortcut = disneyShortcutToggle.checked;
+                    try {
+                        localStorage.setItem('dj_disney_ios_shortcut', useDisneyShortcut ? '1' : '0');
+                    } catch (e) {}
+                    configureStreamingLinks(disneyPlusBtn, movistarPlusBtn, useDisneyShortcut, useMovistarShortcut);
+                });
+            }
 
             if (movistarShortcutToggle) {
                 movistarShortcutToggle.checked = useMovistarShortcut;
@@ -1581,11 +1618,11 @@
                     try {
                         localStorage.setItem('dj_movistar_ios_shortcut', useMovistarShortcut ? '1' : '0');
                     } catch (e) {}
-                    configureStreamingLinks(disneyPlusBtn, movistarPlusBtn, useMovistarShortcut);
+                    configureStreamingLinks(disneyPlusBtn, movistarPlusBtn, useDisneyShortcut, useMovistarShortcut);
                 });
             }
 
-            configureStreamingLinks(disneyPlusBtn, movistarPlusBtn, useMovistarShortcut);
+            configureStreamingLinks(disneyPlusBtn, movistarPlusBtn, useDisneyShortcut, useMovistarShortcut);
 
             const addLaunchFeedback = (btn) => {
                 if (!btn) return;
