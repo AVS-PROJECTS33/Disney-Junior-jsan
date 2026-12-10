@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Disney Junior">
-    <meta name="theme-color" content="#1A1429">
+    <meta name="theme-color" content="#141a3a">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -34,18 +34,18 @@
             height: 100dvh;
             min-height: 100vh;
             overflow: hidden;
-            background-color: #1A1429;
+            background-color: #141a3a;
             font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
         }
 
-        /* Imagen de fondo encuadrada para móvil vertical */
+        /* Imagen de fondo estándar (iPhone SE 2022 y pantallas 16:9) */
         .bg-characters {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center 78%;
+            object-position: center bottom;
             z-index: 0;
             pointer-events: none;
         }
@@ -54,18 +54,83 @@
         .bg-vignette {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 50% 28%, rgba(15, 10, 30, 0.12) 0%, rgba(15, 10, 30, 0.42) 100%);
+            background: radial-gradient(circle at 50% 28%, rgba(15, 10, 30, 0.10) 0%, rgba(15, 10, 30, 0.38) 100%);
             z-index: 1;
             pointer-events: none;
         }
 
-        /* Animación flotante suave del logotipo central */
+        /* Adaptación EXCLUSIVA para pantallas alargadas (iPhone 14 / 15 / 16 - 19.5:9) */
+        @media (max-aspect-ratio: 9/17) {
+            html, body {
+                background-color: #141a3a;
+                background-image:
+                    radial-gradient(2px 2px at 16% 11%, rgba(255, 255, 255, 0.85), transparent),
+                    radial-gradient(1.5px 1.5px at 34% 7%, rgba(255, 240, 180, 0.8), transparent),
+                    radial-gradient(2px 2px at 62% 13%, rgba(255, 255, 255, 0.85), transparent),
+                    radial-gradient(1.5px 1.5px at 81% 9%, rgba(190, 230, 255, 0.85), transparent),
+                    radial-gradient(1.5px 1.5px at 48% 18%, rgba(255, 255, 255, 0.7), transparent),
+                    radial-gradient(2px 2px at 22% 22%, rgba(255, 235, 170, 0.75), transparent),
+                    radial-gradient(1.5px 1.5px at 74% 21%, rgba(255, 255, 255, 0.75), transparent),
+                    linear-gradient(180deg, #0d122b 0%, #141a3a 28%, #1d2452 58%, #141a3a 100%);
+            }
+
+            .bg-characters {
+                top: auto;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                height: auto;
+                max-height: 88dvh;
+                object-fit: contain;
+                object-position: center bottom;
+                -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 14%, black 24%, black 100%);
+                mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 14%, black 24%, black 100%);
+            }
+        }
+
+        /* Botón de información fijo respetando siempre el área segura de iOS (notch / Dynamic Island) */
+        .info-safe-btn {
+            position: fixed;
+            top: calc(env(safe-area-inset-top, 20px) + 14px);
+            right: calc(env(safe-area-inset-right, 0px) + 14px);
+            z-index: 100;
+            width: 44px;
+            height: 44px;
+        }
+
+        /* Zona principal respetando el área segura superior */
+        .main-safe-area {
+            padding-top: calc(env(safe-area-inset-top, 20px) + 52px);
+        }
+
+        /* Píldora inferior respetando la barra gestual de iPhone 14 */
+        .footer-safe-pill {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        /* Modales respetando áreas seguras superior e inferior */
+        .modal-safe-padding {
+            padding-top: calc(env(safe-area-inset-top, 12px) + 12px);
+            padding-bottom: calc(env(safe-area-inset-bottom, 12px) + 12px);
+        }
+
+        .player-header-safe {
+            padding-top: calc(env(safe-area-inset-top, 10px) + 10px);
+        }
+
+        /* Animación flotante / latido suave del logotipo central */
         @keyframes logoFloat {
             0%, 100% {
                 transform: translateY(0px) scale(1);
             }
             50% {
-                transform: translateY(-9px) scale(1.035);
+                transform: translateY(-7px) scale(1.06);
             }
         }
 
@@ -139,7 +204,7 @@
         .sparkle-star {
             position: fixed;
             pointer-events: none;
-            z-index: 60;
+            z-index: 120;
             font-size: 24px;
             animation: sparklePop 0.75s ease-out forwards;
         }
@@ -169,24 +234,22 @@
     />
     <div class="bg-vignette"></div>
 
-    <!-- Barra superior discreta solo con botón de ayuda iOS -->
-    <header class="relative z-10 w-full flex justify-end items-center px-4 pt-4">
-        <button
-            id="info-btn"
-            type="button"
-            aria-label="Cómo instalar en iPhone o iPad"
-            class="w-11 h-11 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md border-2 border-white/40 flex items-center justify-center text-white shadow-lg active:scale-90 transition"
-        >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9"></circle>
-                <path stroke-linecap="round" d="M12 11v5m0-8h.01"></path>
-            </svg>
-        </button>
-    </header>
+    <!-- Botón de información fijo en esquina superior derecha con área segura de iOS -->
+    <button
+        id="info-btn"
+        type="button"
+        aria-label="Información y ajustes de Atajos iOS"
+        class="info-safe-btn rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md border-2 border-white/45 flex items-center justify-center text-white shadow-lg active:scale-90 transition cursor-pointer"
+    >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path stroke-linecap="round" d="M12 11v5m0-8h.01"></path>
+        </svg>
+    </button>
 
     <!-- Zona superior-central con el carrusel de logotipos flotantes de Disney Junior -->
-    <main class="relative z-10 w-full flex-1 flex flex-col items-center justify-start pt-1 px-2">
-        <div class="relative w-full max-w-[460px] flex items-center justify-center mt-2">
+    <main class="main-safe-area relative z-10 w-full flex-1 flex flex-col items-center justify-start px-2">
+        <div class="relative w-full max-w-[460px] flex items-center justify-center">
             <!-- Flecha izquierda estilo Disney (silueta dorada de Mickey con estrellita) -->
             <button
                 id="prev-logo-btn"
@@ -206,20 +269,15 @@
                             <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
                         </linearGradient>
                     </defs>
-                    <!-- Borde blanco pegatina unificado -->
                     <circle cx="16" cy="18" r="12" fill="#FFFFFF"></circle>
                     <circle cx="48" cy="18" r="12" fill="#FFFFFF"></circle>
                     <circle cx="32" cy="39" r="22" fill="#FFFFFF"></circle>
-                    <!-- Silueta dorada mágica de Mickey -->
                     <circle cx="16" cy="18" r="9.3" fill="url(#disneyGoldL)"></circle>
                     <circle cx="48" cy="18" r="9.3" fill="url(#disneyGoldL)"></circle>
                     <circle cx="32" cy="39" r="19.2" fill="url(#disneyGoldL)"></circle>
-                    <!-- Brillo superior tipo caramelo Disney Junior -->
                     <ellipse cx="32" cy="27.5" rx="12.5" ry="6" fill="url(#disneyShineL)"></ellipse>
-                    <!-- Flecha redondeada de cuento -->
                     <path d="M35.5 30.5L26 39L35.5 47.5" stroke="#9A3412" stroke-opacity="0.38" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.8)"></path>
                     <path d="M35.5 30.5L26 39L35.5 47.5" stroke="#FFFFFF" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"></path>
-                    <!-- Estrellita mágica centelleante -->
                     <path class="disney-star-twinkle" d="M11 6L12.6 10.2L16.8 11.8L12.6 13.4L11 17.6L9.4 13.4L5.2 11.8L9.4 10.2Z" fill="#FFFDF0" stroke="#F59E0B" stroke-width="0.9"></path>
                 </svg>
             </button>
@@ -236,7 +294,7 @@
                     crossorigin="anonymous"
                     src="https://raw.githubusercontent.com/AVS-PROJECTS33/Disney-Junior-jsan/main/Disney%20Junior%20Logo.jpg"
                     alt="Disney Junior"
-                    class="w-[90vw] max-w-[420px] h-[175px] sm:h-[210px] object-contain floating-logo transition-opacity duration-200"
+                    class="w-[90vw] max-w-[420px] h-[168px] sm:h-[205px] object-contain floating-logo transition-opacity duration-200"
                 />
             </button>
 
@@ -259,27 +317,22 @@
                             <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
                         </linearGradient>
                     </defs>
-                    <!-- Borde blanco pegatina unificado -->
                     <circle cx="16" cy="18" r="12" fill="#FFFFFF"></circle>
                     <circle cx="48" cy="18" r="12" fill="#FFFFFF"></circle>
                     <circle cx="32" cy="39" r="22" fill="#FFFFFF"></circle>
-                    <!-- Silueta dorada mágica de Mickey -->
                     <circle cx="16" cy="18" r="9.3" fill="url(#disneyGoldR)"></circle>
                     <circle cx="48" cy="18" r="9.3" fill="url(#disneyGoldR)"></circle>
                     <circle cx="32" cy="39" r="19.2" fill="url(#disneyGoldR)"></circle>
-                    <!-- Brillo superior tipo caramelo Disney Junior -->
                     <ellipse cx="32" cy="27.5" rx="12.5" ry="6" fill="url(#disneyShineR)"></ellipse>
-                    <!-- Flecha redondeada de cuento -->
                     <path d="M28.5 30.5L38 39L28.5 47.5" stroke="#9A3412" stroke-opacity="0.38" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.8)"></path>
                     <path d="M28.5 30.5L38 39L28.5 47.5" stroke="#FFFFFF" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"></path>
-                    <!-- Estrellita mágica centelleante -->
                     <path class="disney-star-twinkle" d="M53 6L54.6 10.2L58.8 11.8L54.6 13.4L53 17.6L51.4 13.4L47.2 11.8L51.4 10.2Z" fill="#FFFDF0" stroke="#F59E0B" stroke-width="0.9"></path>
                 </svg>
             </button>
         </div>
 
-        <!-- Accesos directos a Disney+ y Movistar+ debajo del logotipo de Disney Junior -->
-        <div class="mt-3 flex flex-col items-center gap-2.5 w-full max-w-[240px] z-10">
+        <!-- Accesos directos a Disney+ y Movistar+ debajo del logotipo -->
+        <div class="mt-2.5 flex flex-col items-center gap-2.5 w-full max-w-[235px] z-10">
             <!-- Botón Disney+ -->
             <a
                 id="disney-plus-btn"
@@ -287,7 +340,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Abrir aplicación Disney+"
-                class="app-launch-btn w-full h-[54px] rounded-2xl border-2 border-sky-300/80 shadow-[0_8px_20px_rgba(0,0,0,0.45)] flex items-center justify-center px-5 cursor-pointer"
+                class="app-launch-btn w-full h-[52px] rounded-2xl border-2 border-sky-300/80 shadow-[0_8px_20px_rgba(0,0,0,0.45)] flex items-center justify-center px-5 cursor-pointer"
                 style="background: linear-gradient(135deg, #050E2F 0%, #0D3178 55%, #1372B8 100%);"
             >
                 <svg class="h-9 w-auto overflow-visible" viewBox="0 0 180 56" fill="none" aria-hidden="true">
@@ -298,11 +351,8 @@
                             <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"></stop>
                         </linearGradient>
                     </defs>
-                    <!-- Arco mágico característico de Disney+ -->
                     <path d="M26 24C52 4 114 2 146 21" stroke="url(#dplusArc)" stroke-width="3" stroke-linecap="round"></path>
-                    <!-- Texto Disney -->
                     <text x="80" y="42" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="31" letter-spacing="0.5">Disney</text>
-                    <!-- Signo + brillante -->
                     <path d="M148 22V38M140 30H156" stroke="#38BDF8" stroke-width="4.4" stroke-linecap="round"></path>
                     <path d="M148 22V38M140 30H156" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round"></path>
                 </svg>
@@ -311,19 +361,16 @@
             <!-- Botón Movistar+ -->
             <a
                 id="movistar-plus-btn"
-                href="https://ver.movistarplus.es/"
+                href="https://ver.movistarplus.es"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Abrir aplicación Movistar+"
-                class="app-launch-btn w-full h-[54px] rounded-2xl border-2 border-cyan-300/80 shadow-[0_8px_20px_rgba(0,0,0,0.45)] flex items-center justify-center px-5 cursor-pointer"
+                class="app-launch-btn w-full h-[52px] rounded-2xl border-2 border-cyan-300/80 shadow-[0_8px_20px_rgba(0,0,0,0.45)] flex items-center justify-center px-5 cursor-pointer"
                 style="background: linear-gradient(135deg, #04152D 0%, #004F9E 58%, #00A9E0 100%);"
             >
                 <svg class="h-8 w-auto overflow-visible" viewBox="0 0 200 44" fill="none" aria-hidden="true">
-                    <!-- Icono estilizado M de Movistar -->
                     <path d="M10 31C11 17 15 11 19 11C23 11 24 22 28 22C32 22 33 11 37 11C41 11 45 17 46 31" stroke="#38E1FF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"></path>
-                    <!-- Texto Movistar -->
                     <text x="115" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, system-ui, sans-serif" font-weight="700" font-size="25" letter-spacing="0.3">Movistar</text>
-                    <!-- Signo + -->
                     <path d="M179 14V28M172 21H186" stroke="#38E1FF" stroke-width="4" stroke-linecap="round"></path>
                     <path d="M179 14V28M172 21H186" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
                 </svg>
@@ -331,25 +378,24 @@
         </div>
     </main>
 
-    <!-- Indicador inferior amigable -->
-    <footer class="relative z-10 w-full flex justify-center pb-6 px-4 pointer-events-none">
+    <!-- Píldora inferior respetando la barra gestual de iPhone 14 -->
+    <footer class="footer-safe-pill w-max max-w-[92vw]">
         <div class="px-5 py-2.5 rounded-full bg-black/55 backdrop-blur-md border border-white/30 shadow-lg text-center">
-            <span class="text-sm sm:text-base font-semibold tracking-wide text-white">
+            <span class="text-sm sm:text-base font-semibold tracking-wide text-white whitespace-nowrap">
                 Toca Disney Junior para ver vídeos
             </span>
         </div>
     </footer>
 
-    <!-- MODAL 1: Selección de Personaje / Serie ("¿Qué quieres ver hoy?") -->
-    <div id="choice-modal" class="hidden fixed inset-0 z-30 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-        <div class="relative w-full max-w-md max-h-[88dvh] bg-gradient-to-b from-[#1E96D1] to-[#13699B] rounded-3xl border-4 border-white shadow-2xl flex flex-col overflow-hidden">
-            <!-- Cabecera del modal -->
+    <!-- MODAL 1: Selección de Serie ("¿Qué quieres ver hoy?") -->
+    <div id="choice-modal" class="hidden fixed inset-0 z-30 bg-black/75 backdrop-blur-md flex items-center justify-center px-3 sm:px-5 modal-safe-padding">
+        <div class="relative w-full max-w-md max-h-full bg-gradient-to-b from-[#1E96D1] to-[#13699B] rounded-3xl border-4 border-white shadow-2xl flex flex-col overflow-hidden">
             <div class="px-5 pt-5 pb-3 text-center relative shrink-0">
                 <button
                     id="close-choice-btn"
                     type="button"
                     aria-label="Cerrar menú"
-                    class="absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-red-500 hover:bg-red-600 border-2 border-white text-white font-bold flex items-center justify-center shadow-md active:scale-90 transition"
+                    class="absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-red-500 hover:bg-red-600 border-2 border-white text-white font-bold flex items-center justify-center shadow-md active:scale-90 transition cursor-pointer"
                 >
                     ✕
                 </button>
@@ -361,22 +407,18 @@
                 </p>
             </div>
 
-            <!-- Lista con portadas grandes de cada serie -->
-            <div id="series-list-container" class="px-4 pb-5 pt-1 space-y-3.5 custom-scroll flex-1">
-                <!-- Se rellena dinámicamente con las 15 series + Canal YouTube -->
-            </div>
+            <div id="series-list-container" class="px-4 pb-5 pt-1 space-y-3.5 custom-scroll flex-1"></div>
         </div>
     </div>
 
-    <!-- MODAL 2: Galería de Capítulos Completos de la Serie elegida -->
-    <div id="jake-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-        <div class="relative w-full max-w-md max-h-[90dvh] bg-gradient-to-b from-[#1E96D1] to-[#0F5580] rounded-3xl border-4 border-white shadow-2xl flex flex-col overflow-hidden">
-            <!-- Cabecera con botón volver -->
+    <!-- MODAL 2: Galería de Capítulos Completos con Portadas Grandes 16:9 -->
+    <div id="jake-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-md flex items-center justify-center px-3 sm:px-5 modal-safe-padding">
+        <div class="relative w-full max-w-md max-h-full bg-gradient-to-b from-[#1E96D1] to-[#0F5580] rounded-3xl border-4 border-white shadow-2xl flex flex-col overflow-hidden">
             <div class="px-4 pt-4 pb-3 bg-black/20 border-b border-white/20 flex items-center justify-between gap-2 shrink-0">
                 <button
                     id="close-jake-btn"
                     type="button"
-                    class="px-3.5 py-2 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm border-2 border-white shadow active:scale-95 transition flex items-center gap-1"
+                    class="px-3.5 py-2 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm border-2 border-white shadow active:scale-95 transition flex items-center gap-1 cursor-pointer"
                 >
                     ← Series
                 </button>
@@ -391,23 +433,32 @@
                 <div class="w-14"></div>
             </div>
 
-            <!-- Contenedor de tarjetas de capítulos con portada grande -->
-            <div id="episodes-container" class="p-4 space-y-4 custom-scroll flex-1">
-                <!-- Se rellena dinámicamente -->
-            </div>
+            <div id="episodes-container" class="p-4 space-y-4 custom-scroll flex-1"></div>
         </div>
     </div>
 
-    <!-- MODAL 3: Reproductor de Vídeo Limpio (solo botón Salir del vídeo arriba) -->
+    <!-- MODAL 3: Reproductor de Vídeo con botón Salir y Abrir en YouTube -->
     <div id="player-modal" class="hidden fixed inset-0 z-50 bg-black flex flex-col">
-        <div class="w-full px-4 py-3 bg-zinc-950 border-b border-white/15 flex items-center justify-start shrink-0">
+        <div class="player-header-safe w-full px-4 pb-3 bg-zinc-950 border-b border-white/15 flex items-center justify-between gap-2 shrink-0">
             <button
                 id="close-player-btn"
                 type="button"
-                class="px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold text-base shadow-lg border-2 border-white/80 active:scale-95 transition flex items-center gap-2"
+                class="px-4 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold text-sm sm:text-base shadow-lg border-2 border-white/80 active:scale-95 transition flex items-center gap-1.5 cursor-pointer"
             >
-                ← Salir del vídeo
+                ← Salir
             </button>
+            <a
+                id="open-youtube-external-btn"
+                href="https://www.youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2.5 rounded-full bg-white text-slate-900 hover:bg-slate-100 font-bold text-sm sm:text-base shadow-lg active:scale-95 transition flex items-center gap-1.5"
+            >
+                <svg class="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"></path>
+                </svg>
+                Abrir en YouTube
+            </a>
         </div>
         <div class="flex-1 w-full bg-black flex items-center justify-center">
             <iframe
@@ -421,34 +472,26 @@
         </div>
     </div>
 
-    <!-- MODAL 4: Instrucciones para poner como App en iPhone / iPad -->
-    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-sm max-h-[88dvh] overflow-y-auto bg-white text-slate-800 rounded-3xl p-6 shadow-2xl border-4 border-sky-400 text-center space-y-4">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-sky-500 text-white flex items-center justify-center text-3xl shadow-md">
+    <!-- MODAL 4: Información y Ajustes de Atajos iOS -->
+    <div id="info-modal" class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm flex items-center justify-center px-4 modal-safe-padding">
+        <div class="w-full max-w-sm max-h-full overflow-y-auto bg-white text-slate-800 rounded-3xl p-6 shadow-2xl border-4 border-sky-400 text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-500 text-white flex items-center justify-center text-3xl shadow-md">
                 📱
             </div>
             <h3 class="text-xl font-bold text-slate-900">
-                Poner en la pantalla de inicio
+                Ajustes e Instalación iOS
             </h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-                Para que parezca la aplicación original de <strong>Disney Junior</strong> en el iPhone o iPad:
-            </p>
-            <ol class="text-left text-sm text-slate-700 space-y-2 bg-sky-50 p-4 rounded-2xl border border-sky-200">
-                <li><strong>1.</strong> Abre esta página en <strong>Safari</strong>.</li>
-                <li><strong>2.</strong> Pulsa el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba).</li>
-                <li><strong>3.</strong> Elige <strong>«Añadir a pantalla de inicio»</strong>.</li>
-            </ol>
 
-            <!-- Opciones garantizadas con Atajos de iOS para abrir Disney+ y Movistar+ directo -->
+            <!-- Interruptores para Atajos iOS -->
             <div class="text-left text-xs text-slate-700 space-y-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
-                <div class="font-bold text-slate-900 text-sm">🚀 Abrir apps directas en iOS (Atajos)</div>
+                <div class="font-bold text-slate-900 text-sm">🚀 Abrir apps directas (Atajos iOS)</div>
                 <p class="leading-relaxed text-slate-600">
-                    Si desde el icono de inicio iOS abre la web en vez de la app, crea en la app <strong>Atajos</strong> del iPhone un atajo con la única acción <em>«Abrir app»</em> y activa su casilla:
+                    Crea en la app <strong>Atajos</strong> dos atajos con la única acción <em>«Abrir app»</em> llamados exactamente <strong>DisneyPlus</strong> y <strong>MovistarPlus</strong>, y activa aquí sus casillas:
                 </p>
                 <label class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer">
                     <div>
-                        <div class="font-bold text-slate-900 text-xs">✨ Disney+ directo</div>
-                        <div class="text-[11px] text-slate-500">Atajo llamado: <strong>DisneyPlus</strong></div>
+                        <div class="font-bold text-slate-900 text-xs">✨ Disney+ directo (Atajo iOS)</div>
+                        <div class="text-[11px] text-slate-500">shortcuts://run-shortcut?name=DisneyPlus</div>
                     </div>
                     <input
                         id="disney-shortcut-toggle"
@@ -458,8 +501,8 @@
                 </label>
                 <label class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer">
                     <div>
-                        <div class="font-bold text-slate-900 text-xs">📺 Movistar+ directo</div>
-                        <div class="text-[11px] text-slate-500">Atajo llamado: <strong>MovistarPlus</strong></div>
+                        <div class="font-bold text-slate-900 text-xs">📺 Movistar+ directo (Atajo iOS)</div>
+                        <div class="text-[11px] text-slate-500">shortcuts://run-shortcut?name=MovistarPlus</div>
                     </div>
                     <input
                         id="movistar-shortcut-toggle"
@@ -469,10 +512,15 @@
                 </label>
             </div>
 
+            <ol class="text-left text-xs text-slate-700 space-y-1.5 bg-sky-50 p-3.5 rounded-2xl border border-sky-200">
+                <li><strong>1.</strong> Abre esta página en <strong>Safari</strong>.</li>
+                <li><strong>2.</strong> Pulsa <strong>Compartir</strong> → <strong>«Añadir a pantalla de inicio»</strong>.</li>
+            </ol>
+
             <button
                 id="close-info-btn"
                 type="button"
-                class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-base shadow-md active:scale-95 transition"
+                class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-base shadow-md active:scale-95 transition cursor-pointer"
             >
                 ¡Entendido!
             </button>
@@ -481,9 +529,8 @@
 
     <script>
         /**
-         * Truco del canvas invisible para iOS:
-         * Dibuja el icono clásico cuadrado de Disney Junior (cielo azul con siluetas
-         * de Mickey, pradera verde y logotipo centrado) y lo inyecta como apple-touch-icon.
+         * Genera dinámicamente el icono clásico de Disney Junior en canvas
+         * y lo inyecta como apple-touch-icon para la pantalla de inicio de iOS.
          */
         function generateAppleTouchIcon() {
             try {
@@ -493,7 +540,6 @@
                 canvas.height = size;
                 const ctx = canvas.getContext('2d');
 
-                // Fondo degradado cielo azul Disney Junior
                 const skyGrad = ctx.createLinearGradient(0, 0, 0, size * 0.72);
                 skyGrad.addColorStop(0, '#2A9FD6');
                 skyGrad.addColorStop(0.55, '#68C8EE');
@@ -501,7 +547,6 @@
                 ctx.fillStyle = skyGrad;
                 ctx.fillRect(0, 0, size, size);
 
-                // Siluetas suaves de Mickey en el cielo
                 function drawMickeyBubble(cx, cy, r, alpha) {
                     ctx.save();
                     ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha + ')';
@@ -523,7 +568,6 @@
                 drawMickeyBubble(95, 240, 36, 0.14);
                 drawMickeyBubble(415, 235, 42, 0.15);
 
-                // Colina de césped verde inferior
                 const grassGrad = ctx.createLinearGradient(0, size * 0.56, 0, size);
                 grassGrad.addColorStop(0, '#72C43B');
                 grassGrad.addColorStop(1, '#4E9E22');
@@ -536,12 +580,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Siluetas de Mickey sutiles en el césped
-                drawMickeyBubble(140, 415, 32, 0.08);
-                drawMickeyBubble(270, 440, 38, 0.08);
-                drawMickeyBubble(390, 405, 30, 0.08);
-
-                // Texto "Disney" arriba centrado
                 ctx.save();
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
@@ -552,7 +590,6 @@
                 ctx.fillStyle = '#1B1B1B';
                 ctx.fillText('Disney', size * 0.43, size * 0.37);
 
-                // Letras "Junior" en rojo clásico con volumen
                 const letters = ['J', 'u', 'n', 'i', 'o', 'r'];
                 const xPositions = [110, 175, 242, 296, 350, 412];
                 const yBase = size * 0.54;
@@ -560,19 +597,15 @@
 
                 letters.forEach((ch, idx) => {
                     const lx = xPositions[idx];
-                    // Sombra 3D
                     ctx.fillStyle = '#8F160E';
                     ctx.fillText(ch, lx + 4, yBase + 6);
-                    // Contorno blanco
                     ctx.lineWidth = 8;
                     ctx.strokeStyle = '#FFFFFF';
                     ctx.strokeText(ch, lx, yBase);
-                    // Relleno rojo
                     ctx.fillStyle = '#E52519';
                     ctx.fillText(ch, lx, yBase);
                 });
 
-                // Cabeza de Mickey encima de la 'i'
                 const ix = xPositions[3];
                 const headY = yBase - 64;
                 ctx.fillStyle = '#1B1B1B';
@@ -586,7 +619,6 @@
                 ctx.arc(ix + 15, headY - 14, 10, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Dos botones amarillos de Mickey en el palo de la 'i'
                 ctx.fillStyle = '#FFDD00';
                 ctx.beginPath();
                 ctx.arc(ix - 6, yBase + 6, 4.2, 0, Math.PI * 2);
@@ -613,13 +645,11 @@
                     document.head.appendChild(stdIcon);
                 }
                 stdIcon.href = iconDataUrl;
-            } catch (err) {
-                // Ignorar si algún navegador restringe el canvas
-            }
+            } catch (err) {}
         }
 
         /**
-         * Sonido mágico suave mediante Web Audio API (sin archivos externos)
+         * Sonido mágico suave mediante Web Audio API
          */
         function playGentleChime() {
             try {
@@ -664,8 +694,7 @@
         }
 
         /**
-         * Carga segura de imagen evitando el bloqueo de caché CORS en Safari/Chrome:
-         * Descarga primero como Blob (mismo origen en memoria) para poder leer píxeles en canvas siempre.
+         * Carga segura de imagen vía fetch -> Blob para evitar bloqueos CORS en Safari
          */
         async function loadImageCorsSafe(src) {
             try {
@@ -691,7 +720,6 @@
                 }
             } catch (e) {}
 
-            // Respaldo con parámetro anti-caché
             return await new Promise((resolve, reject) => {
                 const img = new Image();
                 img.crossOrigin = 'anonymous';
@@ -703,8 +731,7 @@
         }
 
         /**
-         * Elimina motas residuales aisladas, recorta al milímetro los bordes vacíos
-         * y escala TODOS los logotipos al mismo tamaño grande panorámico (900x420).
+         * Recorta márgenes vacíos y escala todos los logos al mismo lienzo grande (900x420)
          */
         function normalizeLogoCanvas(sourceCanvas) {
             const w = sourceCanvas.width;
@@ -714,13 +741,11 @@
             const data = imgData.data;
             const totalPixels = w * h;
 
-            // Contar píxeles opacos totales
             let totalOpaque = 0;
             for (let i = 0; i < totalPixels; i++) {
                 if (data[i * 4 + 3] > 80) totalOpaque++;
             }
 
-            // Filtrar pequeños restos/motas aisladas para que no arruinen el recorte ni encojan el logo
             if (totalOpaque > 200) {
                 const visited = new Uint8Array(totalPixels);
                 const queue = new Int32Array(totalPixels);
@@ -764,15 +789,10 @@
                 ctx.putImageData(imgData, 0, 0);
             }
 
-            let minX = w;
-            let minY = h;
-            let maxX = 0;
-            let maxY = 0;
-
+            let minX = w, minY = h, maxX = 0, maxY = 0;
             for (let y = 0; y < h; y++) {
                 for (let x = 0; x < w; x++) {
-                    const alpha = data[(y * w + x) * 4 + 3];
-                    if (alpha > 80) {
+                    if (data[(y * w + x) * 4 + 3] > 80) {
                         if (x < minX) minX = x;
                         if (x > maxX) maxX = x;
                         if (y < minY) minY = y;
@@ -787,8 +807,6 @@
 
             const cropW = (maxX - minX) + 1;
             const cropH = (maxY - minY) + 1;
-
-            // Lienzo grande uniforme para igualar el tamaño visual al primer logo original
             const targetW = 900;
             const targetH = 420;
             const maxInnerW = 884;
@@ -812,9 +830,8 @@
         }
 
         /**
-         * Procesa cualquier logotipo desde GitHub:
-         * Detecta y elimina fondos blancos, cuadrículas de PNG falso, fondos oscuros,
-         * fondos sólidos y degradados de color, limpiando huecos interiores y halos.
+         * Limpieza inteligente de fondos (blanco, cuadrícula falsa, oscuro, color/degradado)
+         * y descarte automático del logo defectuoso del fondo amarillo.
          */
         async function processLogoUrl(src, onReady) {
             try {
@@ -822,7 +839,6 @@
                 const natW = tempImg.naturalWidth || 900;
                 const natH = tempImg.naturalHeight || 420;
 
-                // Reducir resolución de trabajo a máx 900px para que el recorte sea instantáneo en móvil
                 const maxDim = 900;
                 const downScale = Math.min(1, maxDim / Math.max(natW, natH));
                 const w = Math.max(1, Math.round(natW * downScale));
@@ -838,7 +854,6 @@
                 const data = imgData.data;
                 const totalPixels = w * h;
 
-                // Recoger píxeles del perímetro (anillo exterior de 2px)
                 const borderIndices = [];
                 for (let x = 0; x < w; x++) {
                     borderIndices.push(x);
@@ -857,7 +872,6 @@
                     }
                 }
 
-                // Si el borde ya es mayoritariamente transparente, solo recortar y escalar al máximo
                 let transparentBorder = 0;
                 for (let i = 0; i < borderIndices.length; i++) {
                     if (data[borderIndices[i] * 4 + 3] < 40) transparentBorder++;
@@ -870,9 +884,7 @@
                 const isLightNeutral = (idx, minThresh = 148, satThresh = 30) => {
                     const p = idx * 4;
                     const r = data[p], g = data[p + 1], b = data[p + 2];
-                    const minC = Math.min(r, g, b);
-                    const maxC = Math.max(r, g, b);
-                    return minC >= minThresh && (maxC - minC) <= satThresh;
+                    return Math.min(r, g, b) >= minThresh && (Math.max(r, g, b) - Math.min(r, g, b)) <= satThresh;
                 };
 
                 const isDarkNeutral = (idx, maxThresh = 46) => {
@@ -911,7 +923,6 @@
                     mode = 'dark';
                 }
 
-                // Muestrear colores de borde representativos para fondos de color/degradado
                 const borderSamples = [];
                 if (mode === 'color') {
                     const step = Math.max(1, Math.floor(borderIndices.length / 24));
@@ -922,9 +933,7 @@
                 }
 
                 const colorDistSq = (r1, g1, b1, r2, g2, b2) => {
-                    const dr = r1 - r2;
-                    const dg = g1 - g2;
-                    const db = b1 - b2;
+                    const dr = r1 - r2, dg = g1 - g2, db = b1 - b2;
                     return dr * dr + dg * dg + db * db;
                 };
 
@@ -933,18 +942,14 @@
                     const r = data[p], g = data[p + 1], b = data[p + 2];
                     for (let k = 0; k < borderSamples.length; k++) {
                         const s = borderSamples[k];
-                        if (colorDistSq(r, g, b, s[0], s[1], s[2]) <= maxDistSq) {
-                            return true;
-                        }
+                        if (colorDistSq(r, g, b, s[0], s[1], s[2]) <= maxDistSq) return true;
                     }
                     return false;
                 };
 
-                // Relleno por inundación (BFS) desde los bordes hacia el interior
                 const removedMask = new Uint8Array(totalPixels);
                 const queue = new Int32Array(totalPixels);
-                let head = 0;
-                let tail = 0;
+                let head = 0, tail = 0;
 
                 for (let i = 0; i < borderIndices.length; i++) {
                     const idx = borderIndices[i];
@@ -964,15 +969,11 @@
                 const tryVisit = (parentIdx, nIdx) => {
                     if (removedMask[nIdx]) return;
                     let match = false;
-                    if (mode === 'light') {
-                        match = isLightNeutral(nIdx, 188, 38);
-                    } else if (mode === 'checker') {
-                        match = isLightNeutral(nIdx, 142, 36);
-                    } else if (mode === 'dark') {
-                        match = isDarkNeutral(nIdx, 56);
-                    } else {
-                        const pp = parentIdx * 4;
-                        const np = nIdx * 4;
+                    if (mode === 'light') match = isLightNeutral(nIdx, 188, 38);
+                    else if (mode === 'checker') match = isLightNeutral(nIdx, 142, 36);
+                    else if (mode === 'dark') match = isDarkNeutral(nIdx, 56);
+                    else {
+                        const pp = parentIdx * 4, np = nIdx * 4;
                         const stepDistSq = colorDistSq(data[pp], data[pp + 1], data[pp + 2], data[np], data[np + 1], data[np + 2]);
                         match = stepDistSq <= (24 * 24) && matchesBorderPalette(nIdx, 82 * 82);
                     }
@@ -992,7 +993,7 @@
                     if (cy < h - 1) tryVisit(curr, curr + w);
                 }
 
-                // Eliminar huecos interiores cerrados (p. ej. el interior de la "o", "e", "d")
+                // Huecos interiores cerrados (interior de 'o', 'e', etc.)
                 if (mode === 'light' || mode === 'checker') {
                     const holeVisited = new Uint8Array(totalPixels);
                     const holeQueue = new Int32Array(totalPixels);
@@ -1005,8 +1006,7 @@
                             : isLightNeutral(start, 222, 18);
                         if (!isHolePx) continue;
 
-                        let hHead = 0;
-                        let hTail = 0;
+                        let hHead = 0, hTail = 0;
                         holeVisited[start] = 1;
                         holeQueue[hTail++] = start;
 
@@ -1041,18 +1041,13 @@
                     }
                 }
 
-                // Aplicar transparencia a todos los píxeles de fondo detectados
                 for (let idx = 0; idx < totalPixels; idx++) {
-                    if (removedMask[idx]) {
-                        data[idx * 4 + 3] = 0;
-                    }
+                    if (removedMask[idx]) data[idx * 4 + 3] = 0;
                 }
 
-                // Detectar y descartar el logo con fondo degradado amarillo radial que deja mancha amarilla debajo
+                // Descarte automático del logo defectuoso con mancha amarilla debajo
                 if (mode === 'color' && (yellowGoldBorder / borderIndices.length) >= 0.25) {
-                    let opaqueCount = 0;
-                    let paleYellowCount = 0;
-                    let redLetterCount = 0;
+                    let opaqueCount = 0, paleYellowCount = 0, redLetterCount = 0;
                     for (let idx = 0; idx < totalPixels; idx++) {
                         const p = idx * 4;
                         if (data[p + 3] > 80) {
@@ -1071,28 +1066,18 @@
                     }
                 }
 
-                // Limpieza de halo/borde residual de 1px alrededor de las letras
+                // Limpieza de halo de 1px
                 const haloClear = [];
                 for (let y = 1; y < h - 1; y++) {
                     for (let x = 1; x < w - 1; x++) {
                         const idx = y * w + x;
                         if (removedMask[idx]) continue;
-                        const touchesRemoved =
-                            removedMask[idx - 1] ||
-                            removedMask[idx + 1] ||
-                            removedMask[idx - w] ||
-                            removedMask[idx + w];
-                        if (!touchesRemoved) continue;
+                        if (!(removedMask[idx - 1] || removedMask[idx + 1] || removedMask[idx - w] || removedMask[idx + w])) continue;
 
-                        if (mode === 'light' && isLightNeutral(idx, 175, 48)) {
-                            haloClear.push(idx);
-                        } else if (mode === 'checker' && isLightNeutral(idx, 132, 42)) {
-                            haloClear.push(idx);
-                        } else if (mode === 'dark' && isDarkNeutral(idx, 68)) {
-                            haloClear.push(idx);
-                        } else if (mode === 'color' && matchesBorderPalette(idx, 68 * 68)) {
-                            haloClear.push(idx);
-                        }
+                        if (mode === 'light' && isLightNeutral(idx, 175, 48)) haloClear.push(idx);
+                        else if (mode === 'checker' && isLightNeutral(idx, 132, 42)) haloClear.push(idx);
+                        else if (mode === 'dark' && isDarkNeutral(idx, 68)) haloClear.push(idx);
+                        else if (mode === 'color' && matchesBorderPalette(idx, 68 * 68)) haloClear.push(idx);
                     }
                 }
                 for (let k = 0; k < haloClear.length; k++) {
@@ -1107,7 +1092,7 @@
         }
 
         /**
-         * Genera una variante de logotipo en alta resolución como respaldo si GitHub no responde
+         * Logo de respaldo SVG en caso de fallo de red
          */
         function buildLogoVariantDataUrl(variant) {
             const canvas = document.createElement('canvas');
@@ -1118,7 +1103,6 @@
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
-            // Palabra "Disney"
             ctx.font = 'italic 900 120px Georgia, serif';
             ctx.lineWidth = 14;
             ctx.strokeStyle = '#FFFFFF';
@@ -1126,7 +1110,6 @@
             ctx.fillStyle = variant.disneyColor || '#1B1B1B';
             ctx.fillText('Disney', 370, 125);
 
-            // Letras "Junior"
             const letters = ['J', 'u', 'n', 'i', 'o', 'r'];
             const xs = [165, 295, 430, 540, 650, 775];
             const yBase = 285;
@@ -1145,7 +1128,6 @@
                 ctx.fillText(ch, xs[idx], yBase);
             });
 
-            // Cabeza de Mickey sobre la 'i'
             const ix = xs[3];
             const headY = yBase - 122;
             ctx.fillStyle = '#1B1B1B';
@@ -1163,28 +1145,15 @@
         }
 
         /**
-         * Catálogo de 15 series oficiales de Disney Junior España (solo episodios completos en castellano)
+         * Catálogo exacto de 15 series oficiales de Disney Junior España (@DisneyJuniorES)
          */
         const SERIES_CATALOG = [
-            {
-                id: 'jake',
-                title: '🏴‍☠️ Jake el Pirata',
-                subtitle: 'Jake y los Piratas de Nunca Jamás',
-                searchQuery: 'Jake y los piratas de Nunca Jamás',
-                coverId: 'UXBCipppkEE',
-                episodes: [
-                    { id: 'UXBCipppkEE', title: '¡Esconder el escondite!' },
-                    { id: 'CbIKkUSGZjQ', title: 'El juego de las conchas' },
-                    { id: 'YRPUa8lbm60', title: 'Me quito el sombrero ante Garfio' },
-                    { id: 'feyLr4HjTR0', title: 'Jugar al fútbol. ¡La carrera al Pico de Jamás!' }
-                ]
-            },
             {
                 id: 'mickey',
                 title: '🐭 La Casa de Mickey Mouse',
                 subtitle: 'Aventuras clásicas con Mickey y sus amigos',
                 searchQuery: 'La Casa de Mickey Mouse',
-                coverId: 'yRKiGxrxGFc',
+                coverId: '03cXohVQHlE',
                 episodes: [
                     { id: '03cXohVQHlE', title: 'La noche de cine de Mickey' },
                     { id: 'yRKiGxrxGFc', title: 'El bebé Goofy' },
@@ -1192,10 +1161,10 @@
                     { id: 'OYopnvbYtMQ', title: 'La aventura de colores de Mickey' },
                     { id: 'K2lmRqkvJ0o', title: 'Mickey echa el lazo' },
                     { id: 'AbBRVDR3kGM', title: 'Las manitas de Mickey' },
+                    { id: 'EK0ikDdXeKg', title: 'Minnie estrella del pop' },
                     { id: 'rohIhSCuszY', title: 'La mascota de Daisy' },
                     { id: 'r7drPCWOafU', title: '¡Feliz cumpleaños, Toodles!' },
-                    { id: 'KMABaTnk6xY', title: 'Goofy y los animales del zoológico' },
-                    { id: 'EK0ikDdXeKg', title: 'Minnie estrella del pop' }
+                    { id: 'KMABaTnk6xY', title: 'Goofy y los animales del zoológico' }
                 ]
             },
             {
@@ -1203,18 +1172,31 @@
                 title: '👑 La Princesa Sofía',
                 subtitle: 'Magia y aventuras en el reino de Encantia',
                 searchQuery: 'La Princesa Sofía',
-                coverId: '9wfSgFJgX4Y',
+                coverId: 'LuAn_HoWbog',
                 episodes: [
-                    { id: '9wfSgFJgX4Y', title: 'Érase una vez una princesa' },
                     { id: 'LuAn_HoWbog', title: 'La princesa tímida' },
+                    { id: '9wfSgFJgX4Y', title: 'Érase una vez una princesa' },
                     { id: 'MNcqj_V76M0', title: 'El amuleto y el himno' },
-                    { id: '77R4W7rkwys', title: 'El día libre de Baileywick' },
                     { id: 'StNEEJT7uJk', title: 'Especial princesas: El banquete encantado' },
                     { id: 'g4xKNbEy7Uw', title: 'Un desastre real' },
                     { id: '5CuRGCW1nSs', title: 'Especial princesas: Dos a Tangu' },
                     { id: '1ojr7nOFkCQ', title: 'Buscando a Clover' },
                     { id: 'F8Xf0GJRmIs', title: 'El rey pastelero' },
+                    { id: 'dhGauPYxiJk', title: 'Un conejo de concurso' },
                     { id: 'EFfp5HPfrBY', title: 'El pícnic de los tres reinos' }
+                ]
+            },
+            {
+                id: 'jake',
+                title: '🏴‍☠️ Jake y los Piratas de Nunca Jamás',
+                subtitle: 'Aventuras piratas en Nunca Jamás',
+                searchQuery: 'Jake y los piratas de Nunca Jamás',
+                coverId: 'UXBCipppkEE',
+                episodes: [
+                    { id: 'UXBCipppkEE', title: '¡Esconder el escondite!' },
+                    { id: 'CbIKkUSGZjQ', title: 'El juego de las conchas' },
+                    { id: 'YRPUa8lbm60', title: 'Me quito el sombrero ante Garfio' },
+                    { id: 'feyLr4HjTR0', title: 'Jugar al fútbol. ¡La carrera al Pico de Jamás!' }
                 ]
             },
             {
@@ -1226,8 +1208,8 @@
                 episodes: [
                     { id: 'ce7JWgQKUhw', title: 'Un problema de relleno' },
                     { id: 'QBczYvaYxow', title: 'Jugar al fútbol. Boomer se pincha' },
-                    { id: 'Sr65cR3OARQ', title: 'Moona en la luna' },
-                    { id: 'oZ5Cd-V5uYs', title: 'Celestial Celeste' }
+                    { id: 'oZ5Cd-V5uYs', title: 'Celestial Celeste' },
+                    { id: 'Sr65cR3OARQ', title: 'Moona en la luna' }
                 ]
             },
             {
@@ -1235,10 +1217,10 @@
                 title: '🦁 La Guardia del León',
                 subtitle: 'Kion y sus amigos defienden las Tierras del Reino',
                 searchQuery: 'La Guardia del León',
-                coverId: 'K1fnICkk09I',
+                coverId: 'Oxo23QahK5U',
                 episodes: [
-                    { id: 'K1fnICkk09I', title: 'La nueva familia de Fuli' },
-                    { id: 'Oxo23QahK5U', title: 'El ascenso de Makuu' }
+                    { id: 'Oxo23QahK5U', title: 'El ascenso de Makuu' },
+                    { id: 'K1fnICkk09I', title: 'La nueva familia de Fuli' }
                 ]
             },
             {
@@ -1267,19 +1249,19 @@
                 coverId: 'aalp4EYizfs',
                 episodes: [
                     { id: 'aalp4EYizfs', title: 'El palacio de las fiestas' },
+                    { id: 'IFsERoKHwec', title: 'El palacio de las fiestas (Recopilación)' },
                     { id: 'vOaIBUNxMO4', title: 'Lazos de primavera (Episodios 1-5)' },
                     { id: 'TMYJAUFG7eU', title: 'La casa de Minnie Mouse' },
-                    { id: 'xZvfczJ5PNQ', title: 'Campamento Minnie' },
-                    { id: 'bfRtXdcwZpI', title: 'Minnie y Daisy alrededor del mundo' },
                     { id: 'MRB-m1KHrVQ', title: '¡Las mascotas de Minnie y Daisy!' },
-                    { id: 'IFsERoKHwec', title: 'Especial: El palacio de las fiestas' }
+                    { id: 'xZvfczJ5PNQ', title: 'Campamento Minnie' },
+                    { id: 'bfRtXdcwZpI', title: 'Minnie y Daisy alrededor del mundo' }
                 ]
             },
             {
                 id: 'spidey',
                 title: '🕷️ Spidey y su Superequipo',
                 subtitle: 'Superaventuras arácnidas en equipo',
-                searchQuery: 'Marvel Spidey y su Superequipo',
+                searchQuery: 'Spidey y su superequipo',
                 coverId: 'PlpB-s0reD8',
                 episodes: [
                     { id: 'PlpB-s0reD8', title: 'Spidey y el poder de tres / La paciencia de Black Panther' },
@@ -1323,13 +1305,13 @@
                 id: 'superkitties',
                 title: '🐱 SuperKitties',
                 subtitle: 'Gatitos superhéroes al rescate',
-                searchQuery: 'Superkitties',
+                searchQuery: 'SuperKitties',
                 coverId: 'JbuNBQJLusI',
                 episodes: [
                     { id: 'JbuNBQJLusI', title: 'Árboles de queso' },
-                    { id: 'dvfDjf3i-JY', title: 'Especial Halloween: Gatora Howloween' },
-                    { id: 'XgV4T3IPN4s', title: 'Nuestros supergatitos y sus mejores amigos' },
-                    { id: 'S5ZCdV8Tc_o', title: 'Mega recopilación de SuperKitties' }
+                    { id: 'dvfDjf3i-JY', title: 'Gatora Howloween' },
+                    { id: 'S5ZCdV8Tc_o', title: 'Mega recopilación de nuestros superhéroes' },
+                    { id: 'XgV4T3IPN4s', title: '¡Nuestros supergatitos y sus mejores amigos!' }
                 ]
             },
             {
@@ -1352,13 +1334,13 @@
                 searchQuery: 'Mickey Mouse Funhouse',
                 coverId: '2-wYJcGT4T8',
                 episodes: [
-                    { id: '2-wYJcGT4T8', title: 'Mickey Mouse Funhouse: Dino Safari' },
+                    { id: '2-wYJcGT4T8', title: 'Dino Safari' },
                     { id: '1bTG2QdOSbc', title: '¿Hay un fontanero en la casa?' },
                     { id: 'ka5v0FWabHw', title: 'Especial cuentacuentos: El rey Mickey' },
                     { id: 'NPyRPPtcj3U', title: 'El encierro de los bólidos' },
                     { id: 'lH6f7-K5iCs', title: 'Rodando por Roma' },
-                    { id: '4HTAUleCEyk', title: '¡Feliz Navidad en Ciudad Diversión!' },
-                    { id: 'cT9rEROjzcc', title: 'Mickey y las dos brujas' }
+                    { id: 'x3XX5FKcX2A', title: 'Mickey y un montón de navidades' },
+                    { id: '4HTAUleCEyk', title: '¡Feliz Navidad en Ciudad Diversión!' }
                 ]
             },
             {
@@ -1386,9 +1368,7 @@
         ];
 
         /**
-         * Configura los enlaces de Disney+ y Movistar+ según el sistema operativo.
-         * En iOS se usa Universal Link (/home) o Atajo de iOS (shortcuts://) para evitar
-         * el error "dirección no válida" de esquemas antiguos no registrados.
+         * Configura enlaces de Disney+ y Movistar+ (Universal Link o Atajo iOS)
          */
         function configureStreamingLinks(disneyBtn, movistarBtn, useDisneyShortcut, useMovistarShortcut) {
             const ua = navigator.userAgent || '';
@@ -1396,17 +1376,10 @@
             const isAndroid = /Android/i.test(ua);
 
             if (disneyBtn) {
-                if (isIOS) {
-                    if (useDisneyShortcut) {
-                        disneyBtn.href = 'shortcuts://run-shortcut?name=DisneyPlus';
-                        disneyBtn.removeAttribute('target');
-                        disneyBtn.removeAttribute('rel');
-                    } else {
-                        // Universal Link oficial a la portada interna de la app Disney+
-                        disneyBtn.href = 'https://www.disneyplus.com/home';
-                        disneyBtn.target = '_blank';
-                        disneyBtn.rel = 'noopener noreferrer';
-                    }
+                if (isIOS && useDisneyShortcut) {
+                    disneyBtn.href = 'shortcuts://run-shortcut?name=DisneyPlus';
+                    disneyBtn.removeAttribute('target');
+                    disneyBtn.removeAttribute('rel');
                 } else if (isAndroid) {
                     disneyBtn.href = 'intent://www.disneyplus.com/home#Intent;scheme=https;package=com.disney.disneyplus;S.browser_fallback_url=https%3A%2F%2Fwww.disneyplus.com%2Fhome;end';
                     disneyBtn.removeAttribute('target');
@@ -1419,22 +1392,16 @@
             }
 
             if (movistarBtn) {
-                if (isIOS) {
-                    if (useMovistarShortcut) {
-                        movistarBtn.href = 'shortcuts://run-shortcut?name=MovistarPlus';
-                        movistarBtn.removeAttribute('target');
-                        movistarBtn.removeAttribute('rel');
-                    } else {
-                        movistarBtn.href = 'https://ver.movistarplus.es/';
-                        movistarBtn.target = '_blank';
-                        movistarBtn.rel = 'noopener noreferrer';
-                    }
+                if (isIOS && useMovistarShortcut) {
+                    movistarBtn.href = 'shortcuts://run-shortcut?name=MovistarPlus';
+                    movistarBtn.removeAttribute('target');
+                    movistarBtn.removeAttribute('rel');
                 } else if (isAndroid) {
-                    movistarBtn.href = 'intent://ver.movistarplus.es/#Intent;scheme=https;package=es.plus.yomvi;S.browser_fallback_url=https%3A%2F%2Fver.movistarplus.es%2F;end';
+                    movistarBtn.href = 'intent://ver.movistarplus.es/#Intent;scheme=https;package=es.plus.yomvi;S.browser_fallback_url=https%3A%2F%2Fver.movistarplus.es;end';
                     movistarBtn.removeAttribute('target');
                     movistarBtn.removeAttribute('rel');
                 } else {
-                    movistarBtn.href = 'https://ver.movistarplus.es/';
+                    movistarBtn.href = 'https://ver.movistarplus.es';
                     movistarBtn.target = '_blank';
                     movistarBtn.rel = 'noopener noreferrer';
                 }
@@ -1452,12 +1419,12 @@
             const jakeModal = document.getElementById('jake-modal');
             const playerModal = document.getElementById('player-modal');
             const youtubePlayer = document.getElementById('youtube-player');
+            const openYoutubeExternalBtn = document.getElementById('open-youtube-external-btn');
             const seriesListContainer = document.getElementById('series-list-container');
             const episodesContainer = document.getElementById('episodes-container');
             const seriesModalTitle = document.getElementById('series-modal-title');
             const seriesModalSubtitle = document.getElementById('series-modal-subtitle');
 
-            // Estado y caché del carrusel de logotipos
             const processedLogoCache = new Map();
             let applyRequestId = 0;
 
@@ -1489,39 +1456,28 @@
             let currentLogoIndex = 0;
             try {
                 const savedIdx = parseInt(localStorage.getItem('dj_selected_logo_idx'), 10);
-                if (!isNaN(savedIdx) && savedIdx >= 0) {
-                    currentLogoIndex = savedIdx;
-                }
+                if (!isNaN(savedIdx) && savedIdx >= 0) currentLogoIndex = savedIdx;
             } catch (e) {}
 
-            // Elimina del carrusel cualquier logotipo descartado por el procesador
             function removeRejectedLogo(src) {
                 if (logoVariants.length <= 1) return;
                 const badIdx = logoVariants.findIndex(v => v.src === src);
                 if (badIdx === -1) return;
                 logoVariants.splice(badIdx, 1);
-                if (badIdx < currentLogoIndex) {
-                    currentLogoIndex = Math.max(0, currentLogoIndex - 1);
-                } else if (currentLogoIndex >= logoVariants.length) {
-                    currentLogoIndex = 0;
-                }
+                if (badIdx < currentLogoIndex) currentLogoIndex = Math.max(0, currentLogoIndex - 1);
+                else if (currentLogoIndex >= logoVariants.length) currentLogoIndex = 0;
             }
 
-            // Aplica un logotipo del carrusel con limpieza de fondo y tamaño normalizado
             function applyLogoVariant(targetIndex, withFeedback = false, direction = 1) {
                 if (!logoVariants.length || !djLogoImg) return;
-
                 const total = logoVariants.length;
-                const safeIdx = ((targetIndex % total) + total) % total;
-                currentLogoIndex = safeIdx;
+                currentLogoIndex = ((targetIndex % total) + total) % total;
 
                 try {
                     localStorage.setItem('dj_selected_logo_idx', String(currentLogoIndex));
                 } catch (e) {}
 
-                if (withFeedback) {
-                    playGentleChime();
-                }
+                if (withFeedback) playGentleChime();
 
                 const variant = logoVariants[currentLogoIndex];
                 if (!variant) return;
@@ -1538,8 +1494,7 @@
                     if (cached === null) {
                         removeRejectedLogo(variant.src);
                         if (logoVariants.length > 0) {
-                            const nextTarget = direction >= 0 ? currentLogoIndex : currentLogoIndex - 1;
-                            applyLogoVariant(nextTarget, false, direction);
+                            applyLogoVariant(direction >= 0 ? currentLogoIndex : currentLogoIndex - 1, false, direction);
                         }
                         return;
                     }
@@ -1554,16 +1509,13 @@
 
                 processLogoUrl(variant.src, (result) => {
                     processedLogoCache.set(variant.src, result);
-
                     if (result === null) {
                         removeRejectedLogo(variant.src);
                         if (reqId === applyRequestId && logoVariants.length > 0) {
-                            const nextTarget = direction >= 0 ? currentLogoIndex : currentLogoIndex - 1;
-                            applyLogoVariant(nextTarget, false, direction);
+                            applyLogoVariant(direction >= 0 ? currentLogoIndex : currentLogoIndex - 1, false, direction);
                         }
                         return;
                     }
-
                     if (reqId === applyRequestId) {
                         djLogoImg.src = result;
                         djLogoImg.alt = variant.name || 'Disney Junior';
@@ -1572,7 +1524,6 @@
                 });
             }
 
-            // Precarga y limpia el resto de logotipos de GitHub en segundo plano
             function preloadSequentially(list, idx) {
                 if (!Array.isArray(list) || idx >= list.length) return;
                 const item = list[idx];
@@ -1580,17 +1531,14 @@
                     setTimeout(() => preloadSequentially(list, idx + 1), 20);
                     return;
                 }
-
                 processLogoUrl(item.src, (result) => {
                     processedLogoCache.set(item.src, result);
-                    if (result === null) {
-                        removeRejectedLogo(item.src);
-                    }
+                    if (result === null) removeRejectedLogo(item.src);
                     setTimeout(() => preloadSequentially(list, idx + 1), 40);
                 });
             }
 
-            // Configurar apertura directa en apps nativas (sin preventDefault para no bloquear iOS)
+            // Ajustes de Atajos iOS en modal ⓘ
             const disneyShortcutToggle = document.getElementById('disney-shortcut-toggle');
             const movistarShortcutToggle = document.getElementById('movistar-shortcut-toggle');
             let useDisneyShortcut = false;
@@ -1604,9 +1552,7 @@
                 disneyShortcutToggle.checked = useDisneyShortcut;
                 disneyShortcutToggle.addEventListener('change', () => {
                     useDisneyShortcut = disneyShortcutToggle.checked;
-                    try {
-                        localStorage.setItem('dj_disney_ios_shortcut', useDisneyShortcut ? '1' : '0');
-                    } catch (e) {}
+                    try { localStorage.setItem('dj_disney_ios_shortcut', useDisneyShortcut ? '1' : '0'); } catch (e) {}
                     configureStreamingLinks(disneyPlusBtn, movistarPlusBtn, useDisneyShortcut, useMovistarShortcut);
                 });
             }
@@ -1615,9 +1561,7 @@
                 movistarShortcutToggle.checked = useMovistarShortcut;
                 movistarShortcutToggle.addEventListener('change', () => {
                     useMovistarShortcut = movistarShortcutToggle.checked;
-                    try {
-                        localStorage.setItem('dj_movistar_ios_shortcut', useMovistarShortcut ? '1' : '0');
-                    } catch (e) {}
+                    try { localStorage.setItem('dj_movistar_ios_shortcut', useMovistarShortcut ? '1' : '0'); } catch (e) {}
                     configureStreamingLinks(disneyPlusBtn, movistarPlusBtn, useDisneyShortcut, useMovistarShortcut);
                 });
             }
@@ -1635,7 +1579,7 @@
             addLaunchFeedback(disneyPlusBtn);
             addLaunchFeedback(movistarPlusBtn);
 
-            // Cargar automáticamente todas las imágenes de logos subidas a GitHub
+            // Cargar automáticamente todos los logotipos de GitHub
             async function loadGithubLogos() {
                 try {
                     const response = await fetch('https://api.github.com/repos/AVS-PROJECTS33/Disney-Junior-jsan/contents');
@@ -1643,7 +1587,7 @@
                     const files = await response.json();
                     if (!Array.isArray(files)) return;
 
-                    const imageExtRegex = /\.(png|jpe?g|webp|gif|svg)$/i;
+                    const imageExtRegex = /\.(png|jpe?g|webp)$/i;
                     const excluded = new Set([
                         '379569074871421285.jpg',
                         'disney junior logo.jpg'
@@ -1659,16 +1603,11 @@
                     if (githubLogos.length > 0) {
                         const firstOriginal = logoVariants[0];
                         logoVariants = [firstOriginal, ...githubLogos];
-
-                        if (currentLogoIndex >= logoVariants.length) {
-                            currentLogoIndex = 0;
-                        }
+                        if (currentLogoIndex >= logoVariants.length) currentLogoIndex = 0;
                         applyLogoVariant(currentLogoIndex, false, 1);
                         preloadSequentially([...githubLogos], 0);
                     }
-                } catch (err) {
-                    // Mantiene las variantes de respaldo si no hay respuesta
-                }
+                } catch (err) {}
             }
 
             applyLogoVariant(currentLogoIndex, false, 1);
@@ -1691,12 +1630,10 @@
                 });
             }
 
-            // Deslizar con el dedo hacia izquierda o derecha sobre el logo
+            // Deslizar con el dedo sobre el logo
             let touchStartX = 0;
             djBtn.addEventListener('touchstart', (e) => {
-                if (e.touches && e.touches.length > 0) {
-                    touchStartX = e.touches[0].clientX;
-                }
+                if (e.touches && e.touches.length > 0) touchStartX = e.touches[0].clientX;
             }, { passive: true });
 
             djBtn.addEventListener('touchend', (e) => {
@@ -1705,34 +1642,29 @@
                 touchStartX = 0;
                 if (Math.abs(diffX) > 45) {
                     e.preventDefault();
-                    if (diffX < 0) {
-                        applyLogoVariant(currentLogoIndex + 1, true, 1);
-                    } else {
-                        applyLogoVariant(currentLogoIndex - 1, true, -1);
-                    }
+                    if (diffX < 0) applyLogoVariant(currentLogoIndex + 1, true, 1);
+                    else applyLogoVariant(currentLogoIndex - 1, true, -1);
                 }
             });
 
-            // Abrir el menú de series al pulsar el logotipo central
+            // Abrir selector de series
             djBtn.addEventListener('click', (e) => {
                 playGentleChime();
                 const rect = djBtn.getBoundingClientRect();
-                const cx = e.clientX || (rect.left + rect.width / 2);
-                const cy = e.clientY || (rect.top + rect.height / 2);
-                spawnSparkles(cx, cy);
+                spawnSparkles(e.clientX || (rect.left + rect.width / 2), e.clientY || (rect.top + rect.height / 2));
                 setTimeout(() => {
                     choiceModal.classList.remove('hidden');
-                }, 160);
+                }, 150);
             });
 
-            // Renderizar tarjetas con portada grande de cada serie en el menú principal
+            // Renderizar tarjetas grandes de las 15 series
             function renderSeriesCards() {
                 seriesListContainer.innerHTML = '';
 
                 SERIES_CATALOG.forEach((series) => {
                     const card = document.createElement('button');
                     card.type = 'button';
-                    card.className = 'group relative w-full h-36 rounded-2xl overflow-hidden border-3 border-white shadow-xl text-left block active:scale-[0.98] transition';
+                    card.className = 'group relative w-full h-36 rounded-2xl overflow-hidden border-3 border-white shadow-xl text-left block active:scale-[0.98] transition cursor-pointer';
 
                     const coverUrl = 'https://i.ytimg.com/vi/' + series.coverId + '/hqdefault.jpg';
                     const countLabel = series.episodes.length + (series.episodes.length === 1 ? ' capítulo' : ' capítulos');
@@ -1756,7 +1688,7 @@
                     seriesListContainer.appendChild(card);
                 });
 
-                // Tarjeta final: Canal oficial Disney Junior España en YouTube
+                // Tarjeta final: Canal oficial Disney Junior España
                 const ytCard = document.createElement('a');
                 ytCard.href = 'https://www.youtube.com/@DisneyJuniorES/videos';
                 ytCard.target = '_blank';
@@ -1766,28 +1698,26 @@
                 ytCard.innerHTML =
                     '<img src="https://raw.githubusercontent.com/AVS-PROJECTS33/Disney-Junior-jsan/main/379569074871421285.jpg" alt="Canal Disney Junior" class="w-full h-full object-cover object-bottom group-hover:scale-105 transition duration-300" />' +
                     '<div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>' +
-                    '<span class="absolute top-2.5 right-2.5 px-3 py-1 rounded-full bg-red-600 text-white font-bold text-xs shadow">' +
-                        'YouTube Oficial' +
-                    '</span>' +
+                    '<span class="absolute top-2.5 right-2.5 px-3 py-1 rounded-full bg-red-600 text-white font-bold text-xs shadow">YouTube Oficial</span>' +
                     '<div class="absolute bottom-2.5 left-3.5 right-3.5">' +
-                        '<div class="text-lg sm:text-xl font-bold text-white leading-tight drop-shadow">Canal Disney Junior</div>' +
+                        '<div class="text-lg sm:text-xl font-bold text-white leading-tight drop-shadow">Canal Disney Junior España</div>' +
                         '<div class="text-xs text-sky-200 font-medium">Ver todos los vídeos en YouTube</div>' +
                     '</div>';
 
                 seriesListContainer.appendChild(ytCard);
             }
 
-            // Abrir galería de capítulos con portadas grandes
+            // Galería de episodios en tarjetas grandes a todo el ancho (16:9)
             function openSeriesEpisodes(series) {
                 seriesModalTitle.textContent = series.title;
                 seriesModalSubtitle.textContent = series.episodes.length + ' capítulos completos en castellano';
                 episodesContainer.innerHTML = '';
 
-                // Primera tarjeta: Búsqueda directa en YouTube (compatible con la app móvil) solo de episodios completos de @DisneyJuniorES
                 const cleanName = series.searchQuery || series.title.replace(/^[^\wÁÉÍÓÚÜÑáéíóúüñ]+/, '').trim();
                 const ytSearchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(cleanName + ' episodio completo @DisneyJuniorES');
                 const coverThumb = 'https://i.ytimg.com/vi/' + series.coverId + '/hqdefault.jpg';
 
+                // Primera tarjeta destacada: búsqueda directa en YouTube España
                 const ytSearchCard = document.createElement('a');
                 ytSearchCard.href = ytSearchUrl;
                 ytSearchCard.target = '_blank';
@@ -1796,38 +1726,28 @@
 
                 ytSearchCard.innerHTML =
                     '<div class="relative w-full aspect-video bg-slate-900 overflow-hidden">' +
-                        '<img src="' + coverThumb + '" alt="Buscar todos los capítulos de ' + cleanName + '" class="w-full h-full object-cover" />' +
+                        '<img src="' + coverThumb + '" alt="Ver todos los capítulos de ' + cleanName + '" class="w-full h-full object-cover" />' +
                         '<div class="absolute inset-0 bg-gradient-to-t from-red-950/85 via-black/45 to-black/30 flex items-center justify-center">' +
                             '<div class="px-4 py-2.5 rounded-full bg-red-600/95 border-2 border-white flex items-center gap-2 shadow-xl">' +
                                 '<svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">' +
                                     '<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"></path>' +
                                 '</svg>' +
-                                '<span class="text-white font-bold text-sm">Ver todos en YouTube</span>' +
+                                '<span class="text-white font-bold text-sm">YouTube España</span>' +
                             '</div>' +
                         '</div>' +
-                        '<span class="absolute top-2.5 left-2.5 px-3 py-0.5 rounded-full bg-red-600 text-white text-xs font-bold shadow">' +
-                            '🔍 Buscar en @DisneyJuniorES' +
-                        '</span>' +
+                        '<span class="absolute top-2.5 left-2.5 px-3 py-0.5 rounded-full bg-red-600 text-white text-xs font-bold shadow">🔎 @DisneyJuniorES</span>' +
                     '</div>' +
                     '<div class="p-3.5 bg-white">' +
-                        '<h4 class="text-slate-900 font-bold text-base leading-snug">' +
-                            'Todos los capítulos de ' + cleanName +
-                        '</h4>' +
-                        '<p class="text-xs text-slate-600 mt-0.5">' +
-                            'Abre el canal Disney Junior España en YouTube buscando todos los episodios disponibles' +
-                        '</p>' +
+                        '<h4 class="text-slate-900 font-bold text-base leading-snug">🔎 Ver TODOS los capítulos de ' + cleanName + ' en YouTube España</h4>' +
                     '</div>';
 
-                ytSearchCard.addEventListener('click', () => {
-                    playGentleChime();
-                });
-
+                ytSearchCard.addEventListener('click', () => playGentleChime());
                 episodesContainer.appendChild(ytSearchCard);
 
                 series.episodes.forEach((ep, idx) => {
                     const epCard = document.createElement('button');
                     epCard.type = 'button';
-                    epCard.className = 'w-full bg-white rounded-2xl overflow-hidden shadow-xl border-3 border-white text-left active:scale-[0.98] transition block';
+                    epCard.className = 'w-full bg-white rounded-2xl overflow-hidden shadow-xl border-3 border-white text-left active:scale-[0.98] transition block cursor-pointer';
 
                     const thumbUrl = 'https://i.ytimg.com/vi/' + ep.id + '/hqdefault.jpg';
 
@@ -1835,32 +1755,17 @@
                         '<div class="relative w-full aspect-video bg-slate-900 overflow-hidden">' +
                             '<img src="' + thumbUrl + '" alt="' + ep.title + '" class="w-full h-full object-cover" />' +
                             '<div class="absolute inset-0 bg-black/20 flex items-center justify-center">' +
-                                '<div class="w-14 h-14 rounded-full bg-red-600/95 border-3 border-white flex items-center justify-center shadow-xl">' +
-                                    '<svg class="w-7 h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">' +
+                                '<div class="w-16 h-16 rounded-full bg-red-600/95 border-3 border-white flex items-center justify-center shadow-xl">' +
+                                    '<svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">' +
                                         '<path d="M8 5v14l11-7z"></path>' +
                                     '</svg>' +
                                 '</div>' +
                             '</div>' +
-                            '<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/70 text-white text-xs font-bold">' +
-                                'Capítulo ' + (idx + 1) +
-                            '</span>' +
+                            '<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/70 text-white text-xs font-bold">Capítulo ' + (idx + 1) + '</span>' +
                         '</div>' +
                         '<div class="p-3.5 bg-white">' +
-                            '<h4 class="ep-title text-slate-900 font-bold text-base leading-snug">' +
-                                ep.title +
-                            '</h4>' +
+                            '<h4 class="text-slate-900 font-bold text-base leading-snug">' + ep.title + '</h4>' +
                         '</div>';
-
-                    // Intentar obtener el título oficial actualizado desde YouTube oEmbed
-                    const titleEl = epCard.querySelector('.ep-title');
-                    fetch('https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + ep.id) + '&format=json')
-                        .then(res => res.ok ? res.json() : null)
-                        .then(data => {
-                            if (data && data.title && titleEl) {
-                                titleEl.textContent = data.title.replace(/\s*\|\s*@DisneyJuniorES/gi, '').trim();
-                            }
-                        })
-                        .catch(() => {});
 
                     epCard.addEventListener('click', () => {
                         playGentleChime();
@@ -1874,9 +1779,12 @@
                 jakeModal.classList.remove('hidden');
             }
 
-            // Abrir reproductor limpio
+            // Reproductor modal con iframe youtube-nocookie y botón externo a YouTube
             function openVideoPlayer(videoId) {
-                youtubePlayer.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0&playsinline=1';
+                youtubePlayer.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&rel=0&playsinline=1';
+                if (openYoutubeExternalBtn) {
+                    openYoutubeExternalBtn.href = 'https://www.youtube.com/watch?v=' + videoId;
+                }
                 playerModal.classList.remove('hidden');
             }
 
@@ -1885,9 +1793,7 @@
             // Botones de cierre de modales
             const closeChoiceBtn = document.getElementById('close-choice-btn');
             if (closeChoiceBtn) {
-                closeChoiceBtn.addEventListener('click', () => {
-                    choiceModal.classList.add('hidden');
-                });
+                closeChoiceBtn.addEventListener('click', () => choiceModal.classList.add('hidden'));
             }
 
             const closeJakeBtn = document.getElementById('close-jake-btn');
@@ -1911,15 +1817,11 @@
             const closeInfoBtn = document.getElementById('close-info-btn');
 
             if (infoBtn && infoModal) {
-                infoBtn.addEventListener('click', () => {
-                    infoModal.classList.remove('hidden');
-                });
+                infoBtn.addEventListener('click', () => infoModal.classList.remove('hidden'));
             }
 
             if (closeInfoBtn && infoModal) {
-                closeInfoBtn.addEventListener('click', () => {
-                    infoModal.classList.add('hidden');
-                });
+                closeInfoBtn.addEventListener('click', () => infoModal.classList.add('hidden'));
             }
         });
     </script>
